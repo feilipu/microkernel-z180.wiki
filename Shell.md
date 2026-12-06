@@ -23,6 +23,9 @@ The prompt is `>`.
 - `cd` sets the working directory. `.` is the current directory. `..` is the parent. `cd ../..` climbs two levels. A path may start with `/`.
 - `pwd` prints the working directory.
 - `ls` lists a directory. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
+- `rm name` deletes one file. A directory is refused. The entry is marked deleted and the chain is freed.
+- `cp src dst` copies one file. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
+- `mv src dst` renames or moves one file. The chain is not copied. An existing destination is refused.
 - `cpm` mounts `A` through `P` of the working directory on the next free bank and enters CP/M.
 - `cpm n` enters bank `n` on its saved drives.
 - `cpm path n` mounts that directory on bank `n` when the bank is cold. `.` is the working directory. `..` is the parent.
