@@ -14,7 +14,7 @@ These pages describe that shell. Each page links to the document and the source 
 - [[Memory]] — flash, SRAM, and the 4 KB common window.
 - [[Boot]] — reset into the shell, and the separate nucleus boot.
 - [[Boards]] — the Workshop boards that share this map.
-- [[Faults]] — the open faults. This image does not repair them.
+- [[Faults]] — the file chain, the user number, and the disk report.
 - [[Build]] — `make monitor-check` and the section stitch.
 
 ## Nucleus and proofs

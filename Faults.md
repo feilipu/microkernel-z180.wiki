@@ -1,18 +1,18 @@
 # Faults
 
-The file lock stores the cluster and the size. The FCB does not store a FAT chain. Function 13 drops every lock for that bank. A sequential read past the last record drops that file's lock. A later read of the same FCB then fails. CP/M 2.2 keeps the chain in the FCB, so that read still works there.
+The file lock stores the cluster and the size. The FCB stores the start cluster and the size. Function 13 drops every lock for that bank. A sequential read past the last record drops that file's lock. A later read uses that chain when the lock is gone.
 
-![The file lock drops, and the FCB has no chain](diagrams/file-lock.svg)
+![The file lock drops, and the FCB keeps the chain](diagrams/file-lock.svg)
 
 Diagram file: [docs/diagrams/file-lock.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/file-lock.svg)
 
-Hi-Tech `C -V -IH: I:HELLO.C` stops after the line `0:P1`. The command file `$$EXEC.$$$` is 768 bytes and its six records read back. `P1.COM` reads back as 312 records. The next command-file read, after that load, returns to the CCP with no error text. This image does not repair that stop.
+Users 0 to 15 share one directory on each drive. A search entry carries that user number. A drive byte of `?` selects the current drive. A `?` in the extent returns every extent of the file. A number in the extent returns that extent only. The compiler drive has no `OPTIM.COM`, so a Hi-Tech run does not pass `-O`.
 
-A user number other than 0 is not found. `OPTIM.COM` is not on the compiler drive, so the run does not pass `-O`.
+Function 27 returns the allocation vector in HL. Function 31 returns the disk parameter block in HL. B returns the same high byte as H. Each letter uses one parameter block of 8 MB and 2 KB blocks. A clear bit is one free 2 KB block, and the vector holds 4096 bits. DMAP shows the same file count in each user column.
 
-DIR on bank 1 lists the files. SD reports each size as 0k and free space as 0k. SURVEY reports 0K bytes in 0 files, and 0K bytes remaining, on drives A through H. DMAP with no drive prints its usage text. The shell banner then returns. This image does not repair that report.
+The BIOS jump table is at `0xED00`. `WBOOT` is at `0xED03`. A program can use `LD L,n` from that entry and stay in the page.
 
-Common RAM ends at `0xFEF0`. Do not add lock slots without a new measurement of that tail.
+Common RAM ends at `0xFF31`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
 
 ## Pages
 
@@ -20,5 +20,5 @@ Common RAM ends at `0xFEF0`. Do not add lock slots without a new measurement of 
 
 ## Source
 
-- [Shell document, open faults](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/monitor.md)
+- [Shell document](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/monitor.md)
 - [BDOS disk gate](https://github.com/feilipu/microkernel-z180/blob/master/src/monitor/bdosdisk.asm)

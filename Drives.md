@@ -10,7 +10,7 @@ Each bank keeps its own `A` through `P` cluster table. That table survives a war
 
 An open is a write lock for that bank, drive, and name. A second bank that opens the same file gets `0xFF`. Close, disk reset, and a return to the shell release the locks.
 
-A sequential read at the end of the file releases that lock. The slot stores the cluster and the size. The FCB does not store a FAT chain. See [[Faults]].
+A sequential read at the end of the file releases that lock. The slot stores the cluster and the size. The FCB stores the same chain. See [[Faults]].
 
 The shell working directory is not the CP/M drive letter.
 
