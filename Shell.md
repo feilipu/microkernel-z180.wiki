@@ -34,6 +34,9 @@ The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `hel
 
 Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. The shell does not take Ctrl-^ as a break. `exit` still returns to the shell.
 
+A program return keeps the logged user and drive.
+A shell entry and a bank step start on user 0, drive A.
+
 The establish path tests the warm lock before it writes the drive row.
 It tests the lock again before it enters the bank.
 
