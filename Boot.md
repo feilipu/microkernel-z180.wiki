@@ -12,7 +12,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 ## Nucleus boot
 
-The machine in `src/` boots as three images. They are not the yash shell. They are not linked into one binary.
+The machine in `src/` boots as three images. They are not the operating image. They are not linked into one binary. Do not burn the smoke file over the shell.
 
 ![Flash, the loader, and the first nu_decision](diagrams/boot-path.svg)
 

@@ -1,4 +1,6 @@
-# Faults
+# Disk calls
+
+These calls are in the current shell.
 
 The file lock stores the cluster and the size. The FCB stores the start cluster and the size. Function 13 drops every lock for that bank. A sequential read past the last record drops that file's lock. A later read uses that chain when the lock is gone.
 

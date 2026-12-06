@@ -4,7 +4,7 @@ The product targets are Small Computer Workshop Z180 boards. Every image runs at
 
 The SC131 is the prototype. It has 512 KB of flash, 512 KB of SRAM, and an SD card on CSI/O. ASCI0 is 115200 8N2. ASCI1 is 115200 8N2. The two ports are one console.
 
-SC130 and SC126 use the same flash and RAM map. The IDE driver is not in this image.
+SC130 and SC126 use the same flash and RAM map. The IDE driver is not in this image. The planned main disk is PATA or IDE at I/O `0x10`. The onboard SD card is the secondary disk. See [[Next]].
 
 These boards keep the same linear map. A longer bus, or a small device change, is a board file. It is not a new MMU.
 

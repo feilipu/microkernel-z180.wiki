@@ -12,6 +12,7 @@
 - [[Boards]]
 - [[Faults]]
 - [[Build]]
+- [[Next]]
 
 **Nucleus**
 

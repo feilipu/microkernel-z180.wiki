@@ -11,12 +11,10 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 | What | Where | Reset does |
 | --- | --- | --- |
 | Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. `flash` writes this file into U1. | `SC131 yash`, then `>`. |
-| Socket shell | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | The same banner. Bytes from `0x10000` come from `rom/sc131.bin`. |
-| Committed ROM | `rom/sc131.bin` | The smoke image. It halts. It does not enter the shell. |
+| Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack unless a socket burn was asked for. |
+| Smoke file | `rom/sc131.bin` | It halts. It is not this shell. |
 
-The shell image is the 64 KB file. `flash` writes that file. A socket burn of `sc131-yash.bin` replaces the whole chip. Do not burn that pack unless a socket burn was asked for.
-
-The digest of each file is in the shell document. The rollback image for the chip in U1 is `rom-backups/known-good-romwbw.bin`.
+The shell image is the 64 KB file. `flash` writes that file. A socket burn of the pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
 
 ## Commands
 
