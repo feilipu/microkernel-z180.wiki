@@ -1,0 +1,41 @@
+# Banks
+
+`CBAR` is `0xF0`. Logical `0x0000`–`0xEFFF` is the `BBR` bank. Logical `0xF000`–`0xFFFF` is common (`CBR` `0xF0`). `BBR` `0xF0` aliases that common page. It is not a CP/M bank.
+
+| Number | `BBR` | Use |
+| --- | --- | --- |
+| 0 | `0x00` | This shell, in flash. Refused. |
+| 1–6 | `0x90`, `0xA0`, `0xB0`, `0xC0`, `0xD0`, `0xE0` | CP/M banks. |
+| 7 | `0x80` | CP/M bank in system RAM. |
+
+![Yash banks and the in-situ program path](diagrams/shell-banks.svg)
+
+Diagram file: [docs/diagrams/shell-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/shell-banks.svg)
+
+Reset copies the 4 KB common block from flash `0x0F000` to SRAM `0xFF000`. Sector 0 jumps to `shell_main` at `0x1000`. The shell stays in flash and runs there. `cpm` copies `0xE000`–`0xEFFF` into the chosen bank and writes page zero. `cpm` does not fill the transient program area at `0x0100`.
+
+![Where the stub, the shell, the CCP, and common code sit](diagrams/shell-copy.svg)
+
+Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/shell-copy.svg)
+
+`parse_bank` accepts one digit from 1 to 7. The token `0` prints `Bank 0 refused`. Any other bad token prints `Bank 1-7`.
+
+A command with no bank takes the lowest bank from 1 to 7 with an empty drive set. When all seven banks have drives, the shell prints `no bank`. The shell prints `Bank N` before it enters. `ccp_warm` does not print the bank.
+
+`cpm name n` replaces the drives only when the warm lock is clear. A warm bank prints `warm bank N` and keeps its drives. `rmb` clears the warm lock only. The drive clusters for that bank stay.
+
+![Cold mount, warm entry, and rmb](diagrams/cpm-banks.svg)
+
+Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
+
+The nucleus in `src/` names a smaller user set. That list is not this shell. See [[Nucleus]].
+
+## Pages
+
+[[Home]] · [[Shell]] · [[Paths]] · [[Drives]] · [[Memory]] · [[Boot]]
+
+## Source
+
+- [Shell document](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/monitor.md)
+- [Shell source](https://github.com/feilipu/microkernel-z180/blob/master/src/monitor/monitor.asm)
+- [CCP image](https://github.com/feilipu/microkernel-z180/blob/master/src/monitor/ccpimage.asm)

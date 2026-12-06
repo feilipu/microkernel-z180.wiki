@@ -1,0 +1,33 @@
+# Memory
+
+Flash occupies physical `0x00000`–`0x7FFFF`. SRAM occupies `0x80000`–`0xFFFFF`. `CBAR` is `0xF0`. `CBR` is `0xF0`. Common Area 1 is physical `0xFF000`–`0xFFFFF`. There is no Common Area 0.
+
+![Physical flash and SRAM, and the logical window](diagrams/physical-map.svg)
+
+Diagram file: [docs/diagrams/physical-map.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/physical-map.svg)
+
+Reset copies flash `0x0F000` into that SRAM page, then sets `CBR` to `0xF0`. A `BBR` write changes the window `0x0000`–`0xEFFF` on the next instruction. Common RAM stays one physical copy.
+
+## Shell file
+
+| Section | Head | Tail | Contents |
+| --- | --- | --- | --- |
+| `code_boot` | `0x0000` | `0x0085` | Reset stub. `mon_done` and `fl_reset` stay in this sector. |
+| `code_shell` | `0x1000` | `0x4802` | Shell, FAT, and the disk path. |
+| `rodata_lib` | `0xE000` | `0xE9BE` | CCP at `0xE000`. BDOS at `0xE820`. |
+| `code_common` | `0xF000` | `0xFEF0` | Bank gate, console, and the flash program. |
+| `code_vectors` | `0xFFE0` | `0xFFF2` | Nine interrupt words. Same sector as common. |
+
+Bytes from `0x4802` to `0xDFFF` are `0x00`. Common RAM in this shell ends at `0xFEF0`. Do not add lock slots without a new measurement of that tail.
+
+The shell banks are on [[Banks]]. Bank 7 is `BBR` `0x80`. Banks 1 to 6 are `0x90` through `0xE0`. The nucleus document names a different user set. See [[Nucleus]].
+
+## Pages
+
+[[Home]] · [[Banks]] · [[Flash]] · [[Boot]] · [[Boards]]
+
+## Source
+
+- [Board file](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/targets.md)
+- [Shell document](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/monitor.md)
+- [Section placement](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/sections.md)
