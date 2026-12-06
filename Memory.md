@@ -13,12 +13,12 @@ Reset copies flash `0x0F000` into that SRAM page, then sets `CBR` to `0xF0`. A `
 | Section | Head | Tail | Contents |
 | --- | --- | --- | --- |
 | `code_boot` | `0x0000` | `0x0085` | Reset stub. `mon_done` and `fl_reset` stay in this sector. |
-| `code_shell` | `0x1000` | `0x5FEE` | Shell, FAT, and the disk path. |
+| `code_shell` | `0x1000` | `0x603C` | Shell, FAT, and the disk path. |
 | `rodata_lib` | `0xE000` | `0xEF7E` | CCP at `0xE000`. BDOS at `0xE900`. BIOS at `0xEF00`. |
 | `code_common` | `0xF000` | `0xFF5B` | Bank gate, console, and the flash program. |
 | `code_vectors` | `0xFFE0` | `0xFFF2` | Nine interrupt words. Same sector as common. |
 
-Bytes from `0x5FEE` to `0xDFFF` are `0x00`. The CCP image ends at `0xEF7E`. Common RAM ends at `0xFF5B`.
+Bytes from `0x603C` to `0xDFFF` are `0x00`. The CCP image ends at `0xEF7E`. Common RAM ends at `0xFF5B`. `bd_gate` at `0xF0B5` calls `bd_rom` at `0x47A4`.
 
 The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
 

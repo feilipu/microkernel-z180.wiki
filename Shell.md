@@ -23,7 +23,7 @@ The prompt is `>`.
 - `cd` sets the working directory. `.` is the current directory. `..` is the parent. `cd ../..` climbs two levels. A path may start with `/`.
 - `pwd` prints the working directory.
 - `ls` lists a directory. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
-- `rm name` deletes one file. A directory is refused. The entry is marked deleted and the chain is freed.
+- `rm name` deletes one file. A directory or a read-only file is refused. The entry is marked deleted and the chain is freed.
 - `cp src dst` copies one file. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
 - `mv src dst` renames or moves one file. The chain is not copied. An existing destination is refused.
 - `cpm` mounts `A` through `P` of the working directory on the next free bank and enters CP/M.
@@ -34,6 +34,27 @@ The prompt is `>`.
 - `format yes` writes one MBR FAT32 partition. `xget` receives one file by XMODEM-128 CRC. `flash` programs a file into the chip.
 
 `xget` uses CRC-16 only. A carriage return replaces the poll character before the byte count.
+
+`rm`, `cp`, and `mv` follow `ya_rm`, `ya_cp`, and `ya_mv` in CPM-IDE `common/yash.c`.
+Success prints nothing.
+`free_chain` keeps the next link on the stack across `fat_put`.
+`cp` stops when 512 bytes remain, so the copy does not allocate a cluster past the file size.
+The cluster length is `vol_csize` sectors from the mounted BPB.
+`mv` in the same directory rewrites the 11-byte name and does not free the chain.
+
+A move to another directory plants the old cluster and then marks the source `0xE5`.
+A relative destination uses the directory saved before the source walk.
+`file_end` calls `fe_trim` when a file ends on a cluster boundary and the size is not zero.
+`fe_trim` stores an end mark on the filled cluster and frees the empty cluster.
+A file of size zero keeps its first cluster.
+`ensure_vol` keeps `HL` across the first card mount, so the first `cd` keeps its path.
+
+The shell defects were local to `src/monitor/fatfile.asm`.
+CPM-IDE `remove_chain` saves the next link before `put_fat`.
+The z88dk mini-FAT copies do the same save.
+FatFs `f_write` calls `create_chain` only while bytes remain.
+No change is required in those repositories.
+The files are CPM-IDE `common/fatfs.asm`, CPM-IDE `common/fatfs_85.asm`, and z88dk `libsrc/classic/minifat/*/fatfs.asm`, plus `src/appmake/ff.c`.
 
 The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the commands, the machine line, the copyright line, and the LED line.
 
