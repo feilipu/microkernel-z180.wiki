@@ -10,7 +10,7 @@ The command does not erase the whole chip. The command does not erase the first 
 
 Diagram file: [docs/diagrams/flash-sectors.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/flash-sectors.svg)
 
-This image holds code in seven sectors above sector 0. The shell uses `0x1000` through `0x510C`. That span occupies five sectors. The CCP uses `0xE000`. Common code and the vectors share `0xF000`. Bytes from `0x510C` to `0xDFFF` are `0x00`.
+This image holds code in seven sectors above sector 0. The shell uses `0x1000` through `0x5142`. That span occupies five sectors. The CCP uses `0xE000`. Common code and the vectors share `0xF000`. Bytes from `0x5142` to `0xDFFF` are `0x00`.
 
 A differing sector adds 4096 to the programmed count. Sector 0 of this file matches the previous shell. The command leaves that sector in place when the bytes match. The CCP sector stores common-RAM addresses. The common sector stores shell addresses. The seated update printed `Programmed 28672 bytes`.
 
