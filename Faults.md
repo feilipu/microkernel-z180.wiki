@@ -14,7 +14,7 @@ Function 27 returns the allocation vector in HL. Function 31 returns the disk pa
 
 The BIOS jump table is at `0xEF00`. `WBOOT` is at `0xEF03`. A program can use `LD L,n` from that entry and stay in the page.
 
-Common RAM ends at `0xFF5B`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
+Common RAM ends at `0xFF38`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
 
 ## Pages
 
