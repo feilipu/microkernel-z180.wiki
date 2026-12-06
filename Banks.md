@@ -24,6 +24,13 @@ A command with no bank takes the lowest bank from 1 to 7 with an empty drive set
 
 `cpm name n` replaces the drives only when the warm lock is clear. A warm bank prints `warm bank N` and keeps its drives. `rmb` clears the warm lock only. The drive clusters for that bank stay.
 
+`banks` prints the directory of each saved tree. A warm row looks like `1 W /SYS`. The record is 89 bytes at `0xEF7E` in that bank. The CCP copy stops at `0xEF7E`. The TPA of that bank runs from `0x0100` to `0xEAB4`.
+
+Ctrl-[ steps to the next lower warm bank. Ctrl-] steps to the next higher warm bank. The shell is the first place in that ring. The highest warm bank wraps to the shell. The shell wraps to the highest warm bank. With no warm bank, both keys stay at the shell.
+
+The shell does not take Ctrl-^ as a break.
+A terminal can capture that chord.
+
 The establish path tests that lock before it writes the drive row.
 It tests the lock again before it enters the bank.
 

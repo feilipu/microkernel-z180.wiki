@@ -12,9 +12,9 @@ Users 0 to 15 share one directory on each drive. A search entry carries that use
 
 Function 27 returns the allocation vector in HL. Function 31 returns the disk parameter block in HL. B returns the same high byte as H. Each letter uses one parameter block of 8 MB and 2 KB blocks. A clear bit is one free 2 KB block, and the vector holds 4096 bits. DMAP shows the same file count in each user column.
 
-The BIOS jump table is at `0xED00`. `WBOOT` is at `0xED03`. A program can use `LD L,n` from that entry and stay in the page.
+The BIOS jump table is at `0xEF00`. `WBOOT` is at `0xEF03`. A program can use `LD L,n` from that entry and stay in the page.
 
-Common RAM ends at `0xFF31`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
+Common RAM ends at `0xFF38`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
 
 ## Pages
 

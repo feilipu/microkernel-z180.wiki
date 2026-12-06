@@ -32,6 +32,8 @@ The prompt is `>`.
 
 The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the commands, the machine line, the copyright line, and the LED line.
 
+Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. The shell does not take Ctrl-^ as a break. `exit` still returns to the shell.
+
 The establish path tests the warm lock before it writes the drive row.
 It tests the lock again before it enters the bank.
 

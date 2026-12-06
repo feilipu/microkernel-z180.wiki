@@ -10,7 +10,7 @@ These pages describe that shell. Each page links to the document and the source 
 - [[Banks]] — banks 1 to 7, a cold mount, a warm entry, and `rmb`.
 - [[Paths]] — `.` and `..` for `cd`, `ls`, and `cpm`.
 - [[Drives]] — letter directories, the cluster table, and the write lock.
-- [[Flash]] — the in-situ program and the six sectors in this image.
+- [[Flash]] — the in-situ program and the seven sectors in this image.
 - [[Memory]] — flash, SRAM, and the 4 KB common window.
 - [[Boot]] — reset into the shell, and the separate nucleus boot.
 - [[Boards]] — the Workshop boards that share this map.
