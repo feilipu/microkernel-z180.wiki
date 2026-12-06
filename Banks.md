@@ -24,6 +24,9 @@ A command with no bank takes the lowest bank from 1 to 7 with an empty drive set
 
 `cpm name n` replaces the drives only when the warm lock is clear. A warm bank prints `warm bank N` and keeps its drives. `rmb` clears the warm lock only. The drive clusters for that bank stay.
 
+The establish path tests that lock before it writes the drive row.
+It tests the lock again before it enters the bank.
+
 ![Cold mount, warm entry, and rmb](diagrams/cpm-banks.svg)
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)

@@ -34,6 +34,9 @@ The prompt is `>`.
 
 The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the commands, the machine line, the copyright line, and the LED line.
 
+The establish path tests the warm lock before it writes the drive row.
+It tests the lock again before it enters the bank.
+
 The copyright line is `Microkernel Z180, Copyright 2026 feilipu, MIT`.
 
 ## Pages

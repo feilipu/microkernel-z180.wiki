@@ -2,7 +2,7 @@
 
 The product targets are Small Computer Workshop Z180 boards. Every image runs at 36.864 MHz. The oscillator can is 18.432 MHz. YAZ180 is not a target.
 
-The SC131 is the prototype. It has 512 KB of flash, 512 KB of SRAM, and an SD card on CSI/O. ASCI0 is 115200 8N2. ASCI1 is off.
+The SC131 is the prototype. It has 512 KB of flash, 512 KB of SRAM, and an SD card on CSI/O. ASCI0 is 115200 8N2. ASCI1 is 115200 8N2. The two ports are one console.
 
 SC130 and SC126 use the same flash and RAM map. The IDE driver is not in this image.
 
