@@ -10,11 +10,15 @@ The command does not erase the whole chip. The command does not erase the first 
 
 Diagram file: [docs/diagrams/flash-sectors.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/flash-sectors.svg)
 
-This image holds code in eight sectors above sector 0. The shell uses `0x1000` through `0x603C`. That span occupies six sectors. The CCP uses `0xE000`. Common code and the vectors share `0xF000`. Bytes from `0x603C` to `0xDFFF` are `0x00`.
+This image holds code in eight sectors above sector 0. The shell uses `0x1000` through `0x6060`. That span occupies six sectors. The CCP uses `0xE000`. Common code and the vectors share `0xF000`. Bytes from `0x6060` to `0xDFFF` are `0x00`.
 
 A differing sector adds 4096 to the programmed count. Sector 0 of this file matches the previous shell. The command leaves that sector in place when the bytes match. The CCP sector stores common-RAM addresses. The common sector stores shell addresses. The seated update printed `Programmed 28672 bytes`.
 
 That count is seven sectors of 4096 bytes.
+
+The image seated on 7 December 2026 printed `Programmed 28672 bytes`.
+Sector 0 matched, so there was no `sector 0 kept` line.
+`xget` received the 65536 byte shell file before that program.
 
 The program loop runs in common RAM. The command copies the file into bank 7 SRAM before the first erase. That copy overwrites bank 7 guest memory. A file longer than 65536 bytes prints `flash range` and erases nothing.
 

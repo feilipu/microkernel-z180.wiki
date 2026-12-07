@@ -56,7 +56,14 @@ FatFs `f_write` calls `create_chain` only while bytes remain.
 No change is required in those repositories.
 The files are CPM-IDE `common/fatfs.asm`, CPM-IDE `common/fatfs_85.asm`, and z88dk `libsrc/classic/minifat/*/fatfs.asm`, plus `src/appmake/ff.c`.
 
-The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the commands, the machine line, the copyright line, and the LED line.
+The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints System, Disk, and Client groups, then the machine line, the copyright line, and the LED line.
+The LED line is `on - shell, off - bank, slow - disk read, fast - disk write`.
+
+The image seated on 7 December 2026 programmed 28672 bytes.
+Sector 0 matched.
+A copy of `MD5.COM` has MD5 `8b97024e6b538e78b90f9e544ae74bde`.
+A copy of 65536 bytes uses 65536 free bytes.
+This chip runs the shell file and does not run the nucleus image.
 
 Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. The shell does not take Ctrl-^ as a break. `exit` still returns to the shell.
 

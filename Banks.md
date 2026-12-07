@@ -24,7 +24,7 @@ A command with no bank takes the lowest bank from 1 to 7 with an empty drive set
 
 `cpm name n` replaces the drives only when the warm lock is clear. A warm bank prints `warm bank N` and keeps its drives. `rmb` clears the warm lock only. The drive clusters for that bank stay.
 
-`banks` prints the directory of each saved tree. A warm row looks like `1 W /SYS`. The record is 89 bytes at `0xEF7E` in that bank. The CCP copy stops at `0xEF7E`.
+`banks` prints the directory of each saved tree. After exit the line is `1 stopped /SYS`. After `rmb 1` the line is `1 cold /SYS`. The record is 89 bytes at `0xEF7E` in that bank. The CCP copy stops at `0xEF7E`.
 
 The TPA of that bank runs from `0x0100` to `0xE900`. A console byte stays in that bank. The program area is 59392 bytes. MP/M II keeps about 13 KB to 16 KB in common memory. A 16 KB common region starts at `0xC000` and leaves 48896 bytes.
 
