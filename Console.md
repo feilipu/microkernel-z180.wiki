@@ -12,6 +12,8 @@ One port belongs to one bank. ASCI0 starts on bank 1. ASCI1 starts free. The dri
 
 The full rules are the console document. `rom/sc131.bin` does not pack this stage.
 
+The host types Ctrl-^ `2` after four `A` bytes. The banner line `F=` is the count of saved `A` bytes that the flush sent. Under ticks DMA that count is 3. The fourth `A` is already on the wire when the away event is posted. The wire still carries all 32 `A` bytes.
+
 ## Pages
 
 [[Home]] · [[Nucleus]] · [[Banks]] · [[Drives]]

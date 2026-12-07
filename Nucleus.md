@@ -73,8 +73,19 @@ Each port has one receive waiter and one transmit waiter.
 `wait0` is `0x037C` and `wait_tx0` is `0x0383`.
 The block ends at `tx_pend1` `0x038A`.
 Each receive ring is 256 bytes and each transmit ring is 128 bytes.
+The live rings sit in the system bank at `0xC000`, `0xC100`, `0xC200`, and `0xC300`.
+The four count bytes stay in common memory.
+Common code starts at `0xF000` and ends at `0xFAB6`.
+1191 bytes remain before the canary.
+A link with the rings in common memory matched the cycle counts.
+That link ended at `0xFE36`, and the rings stay in the system bank.
+
+`z88dk-ticks` moves the DMA bytes.
+The host model counts the programmed length.
+It does not copy those bytes.
+
 The kernel stack is 128 bytes from `0xFFDE`.
-The canary is `0x5A` at `0xFF5D`, and `NEST_LIMIT` is 8.
+The canary is `0x5A` at `0xFF5D`, and `NEST_LIMIT` is 5.
 
 ## Pages
 
