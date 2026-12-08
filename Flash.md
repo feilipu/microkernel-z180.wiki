@@ -1,6 +1,8 @@
 # Flash
 
-`flash` writes one working-directory file into the SST39SF040. The form is `flash name` or `flash name hhhhh`. The offset is a multiple of 4096. No offset starts at address 0. The file must end at or before `0x80000`.
+The product `flash` jumps to ROM `0x0003`. The burner programs the plan payload from chip `0x1000` and does not erase sector 0. The socket file is `build/images/plan/socket.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as that image.
+
+The rest of this page is the yash file. Its `flash` writes one working-directory file into the SST39SF040. The form is `flash name` or `flash name hhhhh`. The offset is a multiple of 4096. No offset starts at address 0. The file must end at or before `0x80000`.
 
 The part id must be `0xBFB7`. A different id prints `flash id` and writes nothing. The operator retypes `yes` before the first erase. Any other answer prints `program aborted`.
 

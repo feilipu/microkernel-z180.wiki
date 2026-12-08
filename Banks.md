@@ -1,6 +1,29 @@
 # Banks
 
-`CBAR` is `0xF0`. Logical `0x0000`–`0xEFFF` is the `BBR` bank. Logical `0xF000`–`0xFFFF` is common (`CBR` `0xF0`). `BBR` `0xF0` aliases that common page. It is not a CP/M bank.
+`CBAR` is `0xF0`. Logical `0x0000`–`0xEFFF` is the `BBR` bank. Logical `0xF000`–`0xFFFF` is common (`CBR` `0xF0`).
+
+## Product
+
+The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
+
+| Number | `BBR` | Use |
+| --- | --- | --- |
+| shell | `0xF0` | Shell. Physical `0xF0000`–`0xFEFFF`. |
+| 1 | `0x80` | CP/M client 0. |
+| 2 | `0x90` | CP/M client 1. |
+| 3 | `0xA0` | CP/M client 2. |
+| 4 | `0xB0` | CP/M client 3. |
+| 5 | `0xC0` | CP/M client 4. |
+| 6 | `0xD0` | CP/M client 5. |
+| 7 | `0xE0` | CP/M client 6. |
+
+`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. `con` moves a port. The shell keeps one port.
+
+The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
+
+## Yash file
+
+The table below is `build/images/monitor/monitor.bin`. It is not the product map. In this file, `BBR` `0xF0` is not a client bank.
 
 | Number | `BBR` | Use |
 | --- | --- | --- |
@@ -42,7 +65,7 @@ It tests the lock again before it enters the bank.
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
 
-The nucleus in `src/` names a smaller user set. That list is not this shell. See [[Nucleus]].
+The proof image names three client banks and a spare shell at `BBR` `0xC0`. That list is not the product. See [[Nucleus]].
 
 ## Pages
 

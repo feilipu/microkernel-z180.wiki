@@ -7,7 +7,7 @@
   <text x="28" y="60" font-family="sans-serif" font-size="15" fill="#34495e">Three images. Each one starts at address 0. They are not linked into one binary.</text>
 
   <rect x="24" y="84" width="1132" height="150" rx="12" fill="#e7f0f8" stroke="#1f4e79" stroke-width="2"/>
-  <text x="40" y="112" font-family="sans-serif" font-size="16" font-weight="700" fill="#1f4e79">1. Socket flash · src/boot/smoke.asm · BBR stays 0</text>
+  <text x="40" y="112" font-family="sans-serif" font-size="16" font-weight="700" fill="#1f4e79">1. Loader proof · flash fetch · BBR stays 0</text>
   <text x="40" y="140" font-family="sans-serif" font-size="15" fill="#1c2833">Write CBAR = 0xF0 once. Leave BBR at the reset value 0x00.</text>
   <text x="40" y="164" font-family="sans-serif" font-size="15" fill="#1c2833">A write of 0x80 here would fetch the next instruction from RAM and leave the flash.</text>
   <text x="40" y="188" font-family="sans-serif" font-size="15" fill="#1c2833">Turn the doubler on. Load PRT reload 7199. Print the ASCI0 banner.</text>

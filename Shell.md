@@ -1,6 +1,8 @@
 # Shell
 
-The shell is the command line in `src/monitor/`. Reset enters it. The image is linked at address 0 and runs with `BBR` at 0. It is the place a hung bank returns to. It is not a CP/M command processor.
+This page is the yash file `build/images/monitor/monitor.bin`. It is not the product. The product shell is `BBR` `0xF0` and `cpm` returns to the prompt. See [[Banks]].
+
+In this file, reset enters the command line. The image is linked at address 0 and runs with `BBR` at 0. It is the place a hung bank returns to. It is not a CP/M command processor.
 
 ![Where the stub, the shell, the CCP, and common code sit](diagrams/shell-copy.svg)
 
@@ -10,11 +12,11 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 | What | Where | Reset does |
 | --- | --- | --- |
-| Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. `flash` writes this file into U1. | `SC131 yash`, then `>`. |
-| Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack unless a socket burn was asked for. |
-| Smoke file | `rom/sc131.bin` | It halts. It is not this shell. |
+| Plan image | `build/images/plan/socket.bin`, 524288 bytes. | The operating image. `flash` writes the payload. |
+| Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. | `SC131 yash`, then `>`. Not the product. |
+| Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack as the product. |
 
-The shell image is the 64 KB file. `flash` writes that file. A socket burn of the pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
+The yash image is the 64 KB file. Its own `flash` writes that file. The product `flash` writes the plan payload. A socket burn of either pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
 
 ## Commands
 
@@ -63,7 +65,7 @@ The image seated on 7 December 2026 programmed 28672 bytes.
 Sector 0 matched.
 A copy of `MD5.COM` has MD5 `8b97024e6b538e78b90f9e544ae74bde`.
 A copy of 65536 bytes uses 65536 free bytes.
-This chip runs the shell file and does not run the nucleus image.
+That seated chip ran the yash file. The operating image now is the plan file. See [[Boot]].
 
 Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. The shell does not take Ctrl-^ as a break. `exit` still returns to the shell.
 

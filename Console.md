@@ -1,6 +1,8 @@
 # Console
 
-This page is the bank-switch proof. It is not the yash shell. In this proof, digit 7 is `BBR` `0xF0`. The shell refuses bank 0 and uses bank 7 as `BBR` `0x80`. See [[Banks]].
+The product assigns a port with `con`. `con p s` attaches ASCI `p` to the shell. `con p n` attaches ASCI `p` to bank `n`. The shell keeps one port. The product has no Ctrl-^ lead-in. See [[Banks]].
+
+The rest of this page is the bank-switch proof. It is not the product and it is not the yash file. In that proof, digit 7 is `BBR` `0xF0`. The yash file uses bank 7 as `BBR` `0x80`.
 
 Ctrl-^ (`0x1E`) then one byte selects the action. Digits 1 to 3 attach a bank. Digits 4 to 7 are consumed when the entry word is zero. `R` relogs the bank that owns this port. A second Ctrl-^ delivers one lead-in.
 

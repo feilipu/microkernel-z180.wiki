@@ -1,12 +1,14 @@
 # Nucleus
 
-This is the machine in `src/`. It is not the yash shell. The shell banks are [[Banks]]. The bank numbers below are the nucleus set.
+This is the machine in `src/`. The product shell is `BBR` `0xF0`. CP/M clients are `BBR` `0x80` through `0xE0`. See [[Banks]]. Serve does not switch `BBR`. The product rings are in common RAM at `0xFB00`–`0xFE7F`. A TRAP in a client reads ITC bit 7 and kills that client. A TRAP in the shell kills the shell. `JP 0` in the shell restarts the command loop. NMI at `0x0066` is not handled.
+
+The address table below is the proof image. That image has three client banks. Its shell uses spare `BBR` `0xC0`. Its rings sit in the system bank at `0xC000`. Do not burn from those addresses.
 
 ![System image: common memory, the system bank, and a user bank](diagrams/components.svg)
 
 Diagram file: [docs/diagrams/components.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/components.svg)
 
-`CBAR` is `0xF0`. Common Area 1 is one physical copy. `BANK_0` is `BBR` `0x80`. The user banks in this machine are `0x90`, `0xA0`, and `0xB0`. `0xC0` is a spare bank.
+`CBAR` is `0xF0`. Common Area 1 is one physical copy. In the proof image, `BANK_0` is `BBR` `0x80`. The proof user banks are `0x90`, `0xA0`, and `0xB0`. `0xC0` is the proof shell.
 
 Two writes of `BBR` switch banks. Each write is followed by a load of `SP`. Kernel-mode entry writes neither.
 
@@ -14,7 +16,7 @@ Two writes of `BBR` switch banks. Each write is followed by a load of `SP`. Kern
 
 Diagram file: [docs/diagrams/bank-switch.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/bank-switch.svg)
 
-The boot images are separate. The smoke image leaves `BBR` at 0. The loader copies through common RAM, then writes `BBR` `0x80`. See [[Boot]].
+The product boot is planload. It copies the shell page to physical `0xF0000`. The loader proof copies through common RAM, then writes `BBR` `0x80`. See [[Boot]].
 
 ![Flash, the loader, and the first nu_decision](diagrams/boot-path.svg)
 
@@ -73,12 +75,10 @@ Each port has one receive waiter and one transmit waiter.
 `wait0` is `0x037C` and `wait_tx0` is `0x0383`.
 The block ends at `tx_pend1` `0x038A`.
 Each receive ring is 256 bytes and each transmit ring is 128 bytes.
-The live rings sit in the system bank at `0xC000`, `0xC100`, `0xC200`, and `0xC300`.
+In this proof link the rings sit in the system bank at `0xC000`, `0xC100`, `0xC200`, and `0xC300`.
 The four count bytes stay in common memory.
-Common code starts at `0xF000` and ends at `0xFAB6`.
-1191 bytes remain before the canary.
-A link with the rings in common memory matched the cycle counts.
-That link ended at `0xFE36`, and the rings stay in the system bank.
+Common code starts at `0xF000`. The proof tail is the symbol in that image's map.
+The product rings are common RAM at `0xFB00` through `0xFE7F`.
 
 `z88dk-ticks` moves the DMA bytes.
 The host model counts the programmed length.
@@ -95,5 +95,6 @@ The canary is `0x5A` at `0xFF5D`, and `NEST_LIMIT` is 5.
 
 - [Method of operation](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/method-of-operation.md)
 - [Nucleus](https://github.com/feilipu/microkernel-z180/blob/master/src/kernel/nucleus.asm)
-- [Smoke image](https://github.com/feilipu/microkernel-z180/blob/master/src/boot/smoke.asm)
+- [Plan payload](https://github.com/feilipu/microkernel-z180/blob/master/src/boot/planload.asm)
 - [Loader](https://github.com/feilipu/microkernel-z180/blob/master/src/boot/loader.asm)
+- [Bank constants](https://github.com/feilipu/microkernel-z180/blob/master/src/kernel/z180.inc)

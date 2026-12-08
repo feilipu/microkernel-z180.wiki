@@ -1,10 +1,23 @@
 # Microkernel Z180
 
-The SC131 shell runs CP/M 2.2 in seven RAM banks. `flash` programs the 64 KB shell in place. The shell file is `build/images/monitor/monitor.bin`.
+The operating image is `build/images/plan/socket.bin`. `make -C src/kernel plan` builds it. `flash` programs the payload from chip `0x1000` and does not erase sector 0.
 
-These pages describe that shell. Each page links to the document and the source file for that fact.
+The shell is `BBR` `0xF0`, physical `0xF0000` to `0xFEFFF`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. `cpm n` starts bank `n` and returns to the prompt. `rmb n` clears that bank. `con p s` attaches ASCI `p` to the shell. `con p n` attaches ASCI `p` to bank `n`. The shell keeps one port. The product has no Ctrl-^ bank switch.
 
-## Shell
+The yash file is `build/images/monitor/monitor.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as this kernel.
+
+Each page links to the document and the source file for that fact.
+
+## Product
+
+- [[Nucleus]] — the product map, the proof address table, and the tick.
+- [[Banks]] — shell `0xF0`, clients `0x80`–`0xE0`, then the yash file.
+- [[Console]] — `con` on the product. Ctrl-^ is the bank-switch proof.
+- [[Memory]] — common RAM, the shell bank, and the yash section table.
+- [[Boot]] — planload into bank `0xF0`, then the yash reset.
+- [[Flash]] — the plan payload, then the 64 KB yash program.
+
+## Yash file
 
 - [[Shell]] — the command line, the three images, and the prompt.
 - [[Banks]] — banks 1 to 7, a cold mount, a warm entry, and `rmb`.
@@ -12,7 +25,7 @@ These pages describe that shell. Each page links to the document and the source 
 - [[Drives]] — letter directories, the cluster table, and the write lock.
 - [[Flash]] — the in-situ program and the seven sectors in this image.
 - [[Memory]] — flash, SRAM, and the 4 KB common window.
-- [[Boot]] — reset into the shell, and the separate nucleus boot.
+- [[Boot]] — the yash reset. The product boot is planload.
 - [[Boards]] — the Workshop boards that share this map.
 - [[Faults]] — the file chain, the shared directory, and the disk report.
 - [[Build]] — `make monitor-check` and the section stitch.
@@ -20,10 +33,7 @@ These pages describe that shell. Each page links to the document and the source 
 
 ## Nucleus
 
-These pages describe the machine in `src/`. They are not the operating image. Do not apply their bank numbers to the shell.
-
-- [[Nucleus]] — common memory, the system bank, the bank switch, and the tick.
-- [[Console]] — the bank-switch proof. In that proof, digit 7 is `BBR` `0xF0`.
+[[Nucleus]] and [[Console]] are listed above with the product. The address table inside [[Nucleus]] is the proof image. Do not apply those proof addresses to a burn.
 
 ## Source
 

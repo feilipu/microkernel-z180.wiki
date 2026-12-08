@@ -1,6 +1,6 @@
 # Disk calls
 
-These calls are in the current shell.
+These calls are the yash file. On the product, the disk thread is the only caller of the BDOS mini-FAT. Shell file commands call `src/monitor/fatfile.asm` and take `FN_DLOCK` first. Open and read refuse when another bank already holds that name. They do not take a claim. The product BIOS table is at `0xFF00` and `WBOOT` is at `0xFF03`.
 
 The file lock stores the cluster and the size. The FCB stores the start cluster and the size. Function 13 drops every lock for that bank. A sequential read past the last record drops that file's lock. A later read uses that chain when the lock is gone.
 
@@ -12,9 +12,9 @@ Users 0 to 15 share one directory on each drive. A search entry carries that use
 
 Function 27 returns the allocation vector in HL. Function 31 returns the disk parameter block in HL. B returns the same high byte as H. Each letter uses one parameter block of 8 MB and 2 KB blocks. A clear bit is one free 2 KB block, and the vector holds 4096 bits. DMAP shows the same file count in each user column.
 
-The BIOS jump table is at `0xEF00`. `WBOOT` is at `0xEF03`. A program can use `LD L,n` from that entry and stay in the page.
+In the yash file the BIOS jump table is at `0xEF00` and `WBOOT` is at `0xEF03`. A program can use `LD L,n` from that entry and stay in the page.
 
-Common RAM ends at `0xFF38`. The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
+The yash lock table is eight slots. Do not add lock slots without a new measurement of that file's common tail. `make monitor-check` prints the tail.
 
 ## Pages
 

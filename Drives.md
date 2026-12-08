@@ -8,7 +8,7 @@ Diagram file: [docs/diagrams/drive-mount.svg](https://github.com/feilipu/microke
 
 Each bank keeps its own `A` through `P` cluster table. That table survives a warm boot. `cpm n` uses the saved table. `rmb` does not clear it. A new cold mount replaces it.
 
-An open is a write lock for that bank, drive, and name. A second bank that opens the same file gets `0xFF`. Close, disk reset, and a return to the shell release the locks.
+In the yash file an open is a write lock for that bank, drive, and name. A second bank that opens the same file gets `0xFF`. Close, disk reset, and a return to the shell release the locks. On the product, open and read refuse when another bank already holds that name. They do not take a claim. A write can still start during a read that is already in progress.
 
 A sequential read at the end of the file releases that lock. The slot stores the cluster and the size. The FCB stores the same chain. See [[Faults]].
 

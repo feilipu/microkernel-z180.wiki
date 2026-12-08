@@ -4,7 +4,7 @@ Build on the Ubuntu container. The tree there is `/data/microkernel-z180`. On th
 
 The assembler is `z88dk-z80asm`. The CCP source is `/home/phillip/src/CPM-IDE`. Override that path with `CPM_IDE` when the checkout is elsewhere.
 
-From the repository root, `make -C src/monitor` writes `build/images/monitor/monitor.bin`. `make monitor-check` assembles the shell and runs the host check. That check is `tests/shell/monitor/check.sh` and `tests/models/shell-monitor.lua`. It is not part of `make check`.
+From the repository root, `make -C src/kernel plan` writes `build/images/plan/socket.bin`. That file is the operating image. `make check` builds the nucleus proofs. `make -C src/monitor` writes `build/images/monitor/monitor.bin`. `make monitor-check` assembles the yash file and runs its host check. That check is `tests/shell/monitor/check.sh` and `tests/models/shell-monitor.lua`. It is not part of `make check`. The assembler command is `z88dk-z80asm -mz180`. A login shell is required so that name is on `PATH`.
 
 ![One load file per ORG, then the stitch](diagrams/section-stitch.svg)
 
