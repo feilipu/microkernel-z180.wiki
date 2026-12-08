@@ -33,7 +33,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
 
-The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0x0177`. On the previous seated image, CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xBBA6`. The previous seated CRC was `0x0177`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Pages
 
