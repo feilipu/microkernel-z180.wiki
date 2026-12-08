@@ -21,7 +21,7 @@ The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
 
 The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
 
-The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip, CRC `0xBF07`, still has the earlier base at `0xE91E`.
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xF700`. `SURVEY` printed `BDOS at E906`.
 
 ## Yash file
 

@@ -16,7 +16,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 | Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. | `SC131 yash`, then `>`. Not the product. |
 | Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack as the product. |
 
-The yash image is the 64 KB file. Its own `flash` writes that file. The product `flash` writes the plan payload. A socket burn of either pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
+The yash image is the 64 KB file. Its own `flash` writes that file. The product `flash` writes the plan payload. Start the sender before that command. Do not use `lsx`. The send order is [[Flash]]. A socket burn of either pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
 
 ## Commands
 

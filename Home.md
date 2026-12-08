@@ -1,6 +1,6 @@
 # Microkernel Z180
 
-The operating image is `build/images/plan/socket.bin`. `make -C src/kernel plan` builds it. `flash` programs the payload from chip `0x1000` and does not erase sector 0.
+The operating image is `build/images/plan/socket.bin`. `make -C src/kernel plan` builds it. `flash` programs the payload from chip `0x1000` and does not erase sector 0. Start the sender before the command. Do not use `lsx`. The send order is [[Flash]].
 
 The shell is `BBR` `0xF0`, physical `0xF0000` to `0xFEFFF`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `flash` takes no filename. `rmb n` clears that bank. Ctrl-[ and Ctrl-] move the port that received the key across the shell and the started clients. The shell may be left with no port. There is no `con` command.
 
