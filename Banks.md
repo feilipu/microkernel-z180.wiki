@@ -17,9 +17,11 @@ The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
 | 6 | `0xD0` | CP/M client 5. |
 | 7 | `0xE0` | CP/M client 6. |
 
-`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. `con` moves a port. The shell keeps one port. `flash` takes no filename.
+`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. Ctrl-[ and Ctrl-] move a port across the shell and the started clients. The shell may be left with no port. There is no `con` command. `flash` takes no filename.
 
 The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
+
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip, CRC `0xBF07`, still has the earlier base at `0xE91E`.
 
 ## Yash file
 
@@ -54,9 +56,6 @@ The TPA of that bank runs from `0x0100` to `0xE900`. A console byte stays in tha
 Ctrl-[ steps to the next lower warm bank. Ctrl-] steps to the next higher warm bank. The shell is the first place in that ring. The highest warm bank wraps to the shell. The shell wraps to the highest warm bank. With no warm bank, both keys stay at the shell.
 
 A step into a bank with a saved stack returns to that program. A step with no saved stack reloads the CCP and prints `Bank N`.
-
-The shell does not take Ctrl-^ as a break.
-A terminal can capture that chord.
 
 The establish path tests that lock before it writes the drive row.
 It tests the lock again before it enters the bank.

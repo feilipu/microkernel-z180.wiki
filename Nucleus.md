@@ -1,6 +1,6 @@
 # Nucleus
 
-This is the machine in `src/`. The product shell is `BBR` `0xF0`. CP/M clients are `BBR` `0x80` through `0xE0`. See [[Banks]]. Serve does not switch `BBR`. The product rings are in common RAM at `0xFB00`–`0xFE7F`. A TRAP in a client reads ITC bit 7 and kills that client. A TRAP in the shell kills the shell. `JP 0` in the shell restarts the command loop. NMI at `0x0066` is not handled.
+This is the machine in `src/`. The product shell is `BBR` `0xF0`. CP/M clients are `BBR` `0x80` through `0xE0`. See [[Banks]]. Serve does not switch `BBR`. The product rings are in common RAM at `0xFB00`–`0xFE7F`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. A TRAP in a client reads ITC bit 7 and kills that client. A TRAP in the shell kills the shell. `JP 0` in the shell restarts the command loop. NMI at `0x0066` is not handled.
 
 The address table below is the proof image. That image has three client banks. Its shell uses spare `BBR` `0xC0`. Its rings sit in the system bank at `0xC000`. Do not burn from those addresses.
 

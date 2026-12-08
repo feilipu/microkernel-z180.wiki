@@ -67,7 +67,7 @@ A copy of `MD5.COM` has MD5 `8b97024e6b538e78b90f9e544ae74bde`.
 A copy of 65536 bytes uses 65536 free bytes.
 That seated chip ran the yash file. The operating image now is the plan file. See [[Boot]].
 
-Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. The shell does not take Ctrl-^ as a break. `exit` still returns to the shell.
+Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. `exit` still returns to the shell.
 
 Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell and receive a file with `xget`. A later step resumes Zork at the same place. `XMODEM.COM` from `SYS.CPM` can receive in a second bank.
 

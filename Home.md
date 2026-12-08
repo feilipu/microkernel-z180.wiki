@@ -2,7 +2,9 @@
 
 The operating image is `build/images/plan/socket.bin`. `make -C src/kernel plan` builds it. `flash` programs the payload from chip `0x1000` and does not erase sector 0.
 
-The shell is `BBR` `0xF0`, physical `0xF0000` to `0xFEFFF`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `flash` takes no filename. `rmb n` clears that bank. `con p s` attaches ASCI `p` to the shell. `con p n` attaches ASCI `p` to bank `n`. The shell keeps one port. The product has no Ctrl-^ bank switch.
+The shell is `BBR` `0xF0`, physical `0xF0000` to `0xFEFFF`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `flash` takes no filename. `rmb n` clears that bank. Ctrl-[ and Ctrl-] move the port that received the key across the shell and the started clients. The shell may be left with no port. There is no `con` command.
+
+The CCP is linked at `0xE000`. The BDOS base is `0xE900`. The six serial bytes sit on that page. The standard entry is `JP fbase` at `0xE906`. `CALL 5` jumps to `0xE906`. The TPA runs from `0x0100` to `0xE900`. The stub ends at `0xF000`.
 
 The yash file is `build/images/monitor/monitor.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as this kernel.
 
@@ -12,7 +14,7 @@ Each page links to the document and the source file for that fact.
 
 - [[Nucleus]] — the product map, the proof address table, and the tick.
 - [[Banks]] — shell `0xF0`, clients `0x80`–`0xE0`, then the yash file.
-- [[Console]] — `con` on the product. Ctrl-^ is the bank-switch proof.
+- [[Console]] — Ctrl-[ and Ctrl-] move the active port.
 - [[Memory]] — common RAM, the shell bank, and the yash section table.
 - [[Boot]] — planload into bank `0xF0`, then the yash reset.
 - [[Flash]] — the plan payload, then the 64 KB yash program.
