@@ -2,17 +2,15 @@
 
 `mkcpm name` makes the directories `name/A` through `name/P`. Files in `A` are drive `A:`. A cold mount with no `A` does not enter CP/M. The shell prints `A: not mounted`. The working directory stays as it was.
 
-On the product, `cpm n` on a bank that has never mounted starts the client and does not print `no drives`. The yash file prints `no drives` and stays at the shell.
+`cpm n` on a bank that has never mounted starts the client and does not print `no drives`.
 
 ![Letter directories become CP/M drives](diagrams/drive-mount.svg)
 
 Diagram file: [docs/diagrams/drive-mount.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/drive-mount.svg)
 
-In the yash file each bank keeps its own `A` through `P` cluster table. That table survives a warm boot. `cpm n` uses the saved table. `rmb` does not clear it. A new cold mount replaces it. The product keeps the directory snapshot in the shell and replaces the client page on `cpm`.
+The disk thread owns the card and the FAT. A shell file command submits one job to that thread. The shell does not keep a second directory snapshot. `cpm` replaces the client page. `rmb` clears the warm lock and the running client. The saved drive set stays, so a later `cpm n` starts that bank again. A later `cpm path n` mounts only when that lock is clear.
 
-In the yash file an open is a write lock for that bank, drive, and name. A second bank that opens the same file gets `0xFF`. Close, disk reset, and a return to the shell release the locks. On the product, open and read refuse when another bank already holds that name. They do not take a claim. A write can still start during a read that is already in progress.
-
-A sequential read at the end of the file releases that lock. The slot stores the cluster and the size. The FCB stores the same chain. See [[Faults]].
+Open and read refuse when another bank already holds that name. They do not take a claim. Functions 21, 22, and 34 take a write claim, and a second writer is refused. A write can still start during a read that is already in progress. The claim stores the four-byte directory cluster and the 11-byte name. `rmb` records the bank so the disk thread drops that bank's claims.
 
 The shell working directory is not the CP/M drive letter.
 

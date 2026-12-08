@@ -10,23 +10,30 @@ Diagram file: [docs/diagrams/physical-map.svg](https://github.com/feilipu/microk
 
 Reset copies flash `0x0F000` into that SRAM page, then sets `CBR` to `0xF0`. A `BBR` write changes the window `0x0000`–`0xEFFF` on the next instruction. Common RAM stays one physical copy.
 
-## Yash file
+## Shell bank
 
-The table below is a snapshot of `build/images/monitor/monitor.bin`. `make monitor-check` prints the current tails. It is not the product map.
+Address 0 is `JP shell_trap` after `proof_main`. Kernel data is `bss_bank0` at `0x0200`. `proof_main` clears that block through `0x03FF`.
 
-| Section | Head | Tail | Contents |
-| --- | --- | --- | --- |
-| `code_boot` | `0x0000` | `0x0084` | Reset stub. `mon_done` and `fl_reset` stay in this sector. |
-| `code_shell` | `0x1000` | `0x604D` | Shell, FAT, and the disk path. |
-| `rodata_lib` | `0xE000` | `0xEF7E` | CCP at `0xE000`. BDOS at `0xE900`. BIOS at `0xEF00`. |
-| `code_common` | `0xF000` | `0xFF4C` | Bank gate, console, and the flash program. |
-| `code_vectors` | `0xFFE0` | `0xFFF2` | Nine interrupt words. Same sector as common. |
+`code_bank0` is linked at `0x1000`. The running bank does not keep those linked bytes below `0x2000`. From `0x0400` through `0x1FFF` the bank holds the boot ROM and `planload`. Bank code starts at `0x2000`. That code is the shell, the disk thread, `install_bank`, `dma_span`, `idle_task`, the console waiter chains, and `nu_decision`.
 
-Bytes from `0x604D` to `0xDFFF` are `0x00`. The CCP image ends at `0xEF7E`. Common RAM ends at `0xFF4C`. `bd_gate` at `0xF0B4` calls `bd_rom` at `0x47C0`. These tails are `build/images/monitor/monitor.map`.
+`code_lib` is the mini-FAT code. `bss_compiler` is the FAT workspace. The ends move. Read `__code_lib_head` and `__bss_compiler_tail` in `build/images/product/system.map`. The pack must end at or before `0xE100`.
 
-The lock table is eight slots. Do not add lock slots without a new measurement of that tail.
+The CCP is `rodata_lib` at `0xE000` and ends at `0xE900`. The BDOS stub is `code_bdos` at `0xE900`. It is `0x700` bytes and ends at `0xF000`. The standard entry is `_cpm_bdos_fbase` at `0xE906`.
 
-The yash banks are on [[Banks]]. In that file, bank 7 is `BBR` `0x80` and banks 1 to 6 are `0x90` through `0xE0`. The product shell is `BBR` `0xF0`. See [[Nucleus]].
+## Common RAM
+
+`code_common` starts at `0xF000`. It holds the ASCI driver, interrupt entry, `serve`, `task_resume`, `proof_main`, `flash_enter`, and `tick_count`. `common_code_end` must stay at or before `0xFB00`.
+
+| Section | Origin | Bytes |
+| --- | --- | --- |
+| `data_asci0_rx` | `0xFB00` | 256 |
+| `data_asci0_tx` | `0xFC00` | 128 |
+| `data_asci1_rx` | `0xFD00` | 256 |
+| `data_asci1_tx` | `0xFE00` | 128 |
+
+`code_bios` starts at `0xFF00`. `cpm_bios_wboot` is `0xFF03`. The canary is `0x5A` at `0xFF5D`. The kernel stack runs from `0xFF5E` to `0xFFDE`. `code_vectors` starts at `0xFFE0`. `I` is `0xFF`. `IL` is `0xE0`.
+
+The shell is `BBR` `0xF0`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. See [[Nucleus]].
 
 ## Pages
 

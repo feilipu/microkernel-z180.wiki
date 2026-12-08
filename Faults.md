@@ -1,6 +1,6 @@
 # Disk calls
 
-These calls are the yash file. On the product, the disk thread is the only caller of the BDOS mini-FAT. Shell file commands call `src/monitor/fatfile.asm` and take `FN_DLOCK` first. Open and read refuse when another bank already holds that name. They do not take a claim. The product BIOS table is at `0xFF00` and `WBOOT` is at `0xFF03`.
+These calls are the yash file. On the product, the disk thread is the only caller of the mini-FAT. A shell file command submits one job to that thread and does not take `FN_DLOCK`. Open and read refuse when another bank already holds that name. They do not take a claim. The product BIOS table is at `0xFF00` and `WBOOT` is at `0xFF03`. A client with no serial port keeps running. Its console output is kept until a port arrives. Console input waits.
 
 The file lock stores the cluster and the size. The FCB stores the start cluster and the size. Function 13 drops every lock for that bank. A sequential read past the last record drops that file's lock. A later read uses that chain when the lock is gone.
 
