@@ -17,7 +17,7 @@ The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
 | 6 | `0xD0` | CP/M client 5. |
 | 7 | `0xE0` | CP/M client 6. |
 
-`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. `con` moves a port. The shell keeps one port.
+`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. `con` moves a port. The shell keeps one port. `flash` takes no filename.
 
 The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
 

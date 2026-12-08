@@ -22,7 +22,7 @@ The product boot is planload. It copies the shell page to physical `0xF0000`. Th
 
 Diagram file: [docs/diagrams/boot-path.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/boot-path.svg)
 
-PRT0 enters at the common vector. A task strike clears the timer, maps the system bank, and sets `in_kernel` before any enable.
+PRT0 enters at the common vector. A task strike clears the timer, maps the bank that holds the ready lists, and sets `in_kernel` before any enable. On the product that bank is the shell.
 
 ![PRT0 through the decision and back](diagrams/tick-path.svg)
 
