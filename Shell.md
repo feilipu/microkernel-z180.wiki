@@ -58,7 +58,7 @@ FatFs `f_write` calls `create_chain` only while bytes remain.
 No change is required in those repositories.
 The files are CPM-IDE `common/fatfs.asm`, CPM-IDE `common/fatfs_85.asm`, and z88dk `libsrc/classic/minifat/*/fatfs.asm`, plus `src/appmake/ff.c`.
 
-The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints System, Disk, and Client groups, then the machine line, the copyright line, and the LED line.
+The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the machine line and the copyright line first, then System, Disk, and Client. A blank line precedes Hardware.
 The LED line is `on - shell, off - bank, slow - disk read, fast - disk write`.
 
 The image seated on 7 December 2026 programmed 28672 bytes.

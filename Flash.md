@@ -2,7 +2,7 @@
 
 The product `flash` takes no filename. It checks the line, checks the shell owns ASCI0, asks for a retyped `yes`, then jumps to ROM `0x0003`. The burner reads the SST id, receives one XMODEM-128 CRC image into SRAM, and programs the plan payload from chip `0x1000`. It does not erase sector 0. The socket file is `build/images/plan/socket.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as that image.
 
-The chip in the SC131 was programmed in place on 9 December 2026 from that file. The image CRC is `0x8CBC`. This burner does not print a programmed-byte count. It cold-boots. The byte count further down this page belongs to the yash file. The previous seated CRC was `0x3051`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The chip in the SC131 was programmed in place on 9 December 2026 from that file. The image CRC is `0xC350`. This burner does not print a programmed-byte count. It cold-boots. The byte count further down this page belongs to the yash file. The previous seated CRC was `0x8CBC`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Guards (product)
 
