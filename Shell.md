@@ -16,7 +16,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 | Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. | `SC131 yash`, then `>`. Not the product. |
 | Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack as the product. |
 
-The yash image is the 64 KB file. Its own `flash` writes that file. The product `flash` writes the plan payload. Start the sender before that command. Do not use `lsx`. The send order is [[Flash]]. A socket burn of either pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
+The yash image is the 64 KB file. Its own `flash` writes that file. The product `flash` writes the plan payload. Send `flash` and a return while the window owns the port. When `Retype yes to program the chip.` appears, start the sender with `screen -X exec !!.`. When the log says `ready blocks=`, type `yes` at once. Do not use `lsx`. The send order is [[Flash]]. A socket burn of either pack replaces the whole chip. The named rollback image is `rom-backups/known-good-romwbw.bin`.
 
 ## Commands
 
@@ -29,8 +29,8 @@ The prompt is `>`.
 - `cp src dst` copies one file. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
 - `mv src dst` renames or moves one file. The chain is not copied. An existing destination is refused.
 - `cpm` mounts `A` through `P` of the working directory on the next free bank and enters CP/M.
-- `cpm n` enters bank `n` on its saved drives.
-- `cpm path n` mounts that directory on bank `n` when the bank is cold. `.` is the working directory. `..` is the parent.
+- `cpm n` starts bank `n`. A running bank takes this port, and the shell waits with no port.
+- `cpm path n` mounts that directory on bank `n` when the bank has no client. A live client prints `warm bank N`. Exit clears the warm lock, so the same command starts the bank again. `.` is the working directory. `..` is the parent.
 - `rmb n` clears the warm lock. A later `cpm` can mount a new directory on that bank.
 - `mkcpm name` makes the drive tree `name/A` through `name/P`.
 - `format yes` writes one MBR FAT32 partition. `xget` receives one file by XMODEM-128 CRC. `flash` programs a file into the chip.
@@ -74,8 +74,7 @@ Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell an
 A program return keeps the logged user and drive.
 A shell entry and a bank step with no saved stack start on user 0, drive A.
 
-The establish path tests the warm lock before it writes the drive row.
-It tests the lock again before it enters the bank.
+The establish path treats a lock with no client as cold. A live client prints `warm bank N` and is not remounted. The path is tested before the drive row and again before entry.
 
 The copyright line is `Microkernel Z180, Copyright 2026 feilipu, MIT`.
 

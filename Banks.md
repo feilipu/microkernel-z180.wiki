@@ -17,7 +17,7 @@ The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
 | 6 | `0xD0` | CP/M client 5. |
 | 7 | `0xE0` | CP/M client 6. |
 
-`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. A bank that has never mounted still starts. The product does not print `no drives`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. Ctrl-[ and Ctrl-] move a port across the shell and the started clients. The shell may be left with no port. There is no `con` command. `flash` takes no filename.
+`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. `cpm n` on a running bank gives this port to that bank, and the shell waits with no port. A bank that has never mounted still starts. The product does not print `no drives`. A live client with no serial port stays ready. `banks` names it warm. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. Ctrl-[ and Ctrl-] move a port across the shell and the started clients. The shell may be left with no port. There is no `con` command. `flash` takes no filename.
 
 The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
 
@@ -33,7 +33,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
 
-The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xBBA6`. The previous seated CRC was `0x0177`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0x8CBC`. The previous seated CRC was `0x3051`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Pages
 

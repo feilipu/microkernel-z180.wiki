@@ -2,7 +2,7 @@
 
 The product `flash` takes no filename. It checks the line, checks the shell owns ASCI0, asks for a retyped `yes`, then jumps to ROM `0x0003`. The burner reads the SST id, receives one XMODEM-128 CRC image into SRAM, and programs the plan payload from chip `0x1000`. It does not erase sector 0. The socket file is `build/images/plan/socket.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as that image.
 
-The chip in the SC131 was programmed in place on 9 December 2026 from that file. The image CRC is `0xBBA6`. This burner does not print a programmed-byte count. It cold-boots. The byte count further down this page belongs to the yash file. The previous seated CRC was `0x0177`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The chip in the SC131 was programmed in place on 9 December 2026 from that file. The image CRC is `0x8CBC`. This burner does not print a programmed-byte count. It cold-boots. The byte count further down this page belongs to the yash file. The previous seated CRC was `0x3051`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Guards (product)
 
@@ -30,17 +30,18 @@ The burner sends at most eight `C` bytes. A receive timeout consumes one of the 
 
 Use the existing `rc-screen` session. Do not open the USB node. Do not start a second screen.
 
+Send `flash` while the window owns the port. Start the sender only after `Retype yes to program the chip.` A sender started earlier consumes that line. Its first `C` must arrive within 25 seconds of the process start, so type `yes` as soon as the log says `ready blocks=`.
+
 1. Confirm the shell prompt is `>`.
-2. Start the sender so it is already reading.
-3. Attach it with `screen -X exec !!.`.
-4. Wait until the sender log says it is reading.
-5. Send `flash` and a return. Do not add a filename; `flash NAME` is refused.
-6. When `Retype yes to program the chip.` appears, type `yes` and a return. Any other line aborts and leaves the chip alone. The shell must own ASCI0.
-7. Do not type until the banner returns.
+2. Send `flash` and a return. Do not add a filename; `flash NAME` is refused. The window must still own the port.
+3. Wait until the hardcopy shows `Retype yes to program the chip.`
+4. Start the sender and attach it with `screen -X exec !!.`.
+5. When the sender log says `ready blocks=`, type `yes` and a return at once. Any other line aborts and leaves the chip alone. The shell must own ASCI0.
+6. Do not type until the banner returns.
 
 `lsx` is the wrong sender. `rc-screen --send` waits one second. The eight `C` bytes end before it reads. `--delay-startup 0` writes an error onto the board. A `flash` line sent while `lsx` owns the window does not reach the board.
 
-Write the sender log to a file. Protocol bytes go to the board only. Success is an ACK of EOT, a silent program, then the banner and `>`. A named failure before the first erase ends in a cold boot of the intact image; a failure after it ends at the burner waiting for a resend.
+Write the sender log to a file. Protocol bytes go to the board only. Success is an ACK of EOT, a silent program, then the banner and `>`. A named failure before the first erase ends in a cold boot of the intact image. A failure after the first erase prints `resend or reset` and waits at the burner for a resend.
 
 The shell document records the same order: [Product flash](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/monitor.md). The chip map is [targets.md](https://github.com/feilipu/microkernel-z180/blob/master/docs/architecture/targets.md).
 
