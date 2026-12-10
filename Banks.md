@@ -17,9 +17,9 @@ The product map is `src/kernel/z180.inc`. The shell is not a CP/M bank.
 | 6 | `0xD0` | CP/M client 5. |
 | 7 | `0xE0` | CP/M client 6. |
 
-`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. `cpm n` on a running bank gives this port to that bank, and the shell waits with no port. A bank that has never mounted still starts. The product does not print `no drives`. A live client with no serial port stays ready. `banks` names it warm and prints the directory `cpm` mounted, in the same form as the yash row (`1 warm /SYS`). A stopped or running row names that directory too. A cold row does not. The shell row is the port digit, a space, and `shell`. While the shell holds ASCI0 that row is `0 shell`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. Ctrl-[ and Ctrl-] move a port across the shell and the started clients. The shell may be left with no port. There is no `con` command. `flash` takes no filename.
+`cpm 0` is refused. `cpm n` starts bank `n` and returns to the prompt. `cpm n` on a running bank gives this port to that bank, and the shell waits with no port. A bank that has never mounted still starts. The product does not print `no drives`. A live client with no serial port stays ready. `banks` names it warm and prints the directory `cpm` mounted, in the same form as the yash row (`1 warm /SYS`). A stopped or running row names that directory too. A cold row does not. The shell row is the port digit, a space, and `shell`. While the shell holds ASCI0 that row is `0 shell`. `rmb n` clears that bank from the same prompt. ASCI0 starts on the shell. ASCI1 starts unbound. At the shell, Ctrl-[ and Ctrl-] move a port. A client receives those bytes and steps with Ctrl-\ first. The shell may be left with no port. There is no `con` command. `flash` takes no filename. `disk` prints the card sector count and the byte count. `halt` prints `HALT` and stops the machine.
 
-The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB00`–`0xFE7F`.
+The ready lists and the TCBs sit at `0x0200` in the shell bank. The ASCI rings sit in common RAM at `0xFB80`–`0xFE7F`. ASCI0 receive is 128 bytes.
 
 ![Shell bank and CP/M banks 1 to 7](diagrams/shell-banks.svg)
 
@@ -33,7 +33,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
 
-The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` to `0xE900`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xC350`. The previous seated CRC was `0x8CBC`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` up to the BDOS entry at `0xE906`, which is 59398 bytes. Six serial bytes at `0xE900` sit in that area. The kernel keeps no stack and no storage there. The CCP is copied back from bank 0 on a return, on BDOS function 0, and on a warm boot. The copy is `0xE000` through `0xE8FF`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xB9FE`, programmed in place on 10 December 2026. The previous seated CRC was `0xD8D7`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Pages
 

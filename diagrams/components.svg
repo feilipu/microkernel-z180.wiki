@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-labelledby="title desc">
   <title id="title">SC131 working image</title>
-  <desc id="desc">Common RAM holds the nucleus, the ASCI rings at 0xFB00, and the BIOS at 0xFF00. The shell bank is BBR 0xF0 and holds the ready lists at 0x0200, the disk thread, and mini-FAT. CP/M banks are BBR 0x80 through 0xE0. Each holds a TPA, the CCP at 0xE000, and the BDOS stub at 0xE900.</desc>
+  <desc id="desc">Common RAM holds the nucleus, the ASCI rings at 0xFB80, and the BIOS at 0xFF00. The shell bank is BBR 0xF0 and holds the ready lists at 0x0200, the disk thread, and mini-FAT. CP/M banks are BBR 0x80 through 0xE0. Each holds a TPA, the CCP at 0xE000, and the BDOS stub at 0xE900.</desc>
   <rect width="1280" height="820" fill="#f6f3ee"/>
   <text x="28" y="36" font-family="sans-serif" font-size="22" font-weight="700" fill="#1c2833">Working image</text>
   <text x="28" y="60" font-family="sans-serif" font-size="15" fill="#34495e">CBAR = 0xF0. Common RAM is 0xF000–0xFFFF. BBR selects 0x0000–0xEFFF. The shell is BBR 0xF0.</text>
@@ -10,13 +10,13 @@
   <text x="40" y="106" font-family="sans-serif" font-size="16" font-weight="700" fill="#1f4e79">COMMON · 0xF000–0xFFFF · one copy at physical 0xFF000</text>
   <rect x="40" y="122" width="200" height="136" rx="8" fill="#1f4e79"/>
   <text x="54" y="148" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">Nucleus</text>
-  <text x="54" y="172" font-family="sans-serif" font-size="14" fill="#ffffff">0xF000 through 0xFAFF</text>
+  <text x="54" y="172" font-family="sans-serif" font-size="14" fill="#ffffff">0xF000 through 0xFB7F</text>
   <text x="54" y="192" font-family="sans-serif" font-size="14" fill="#ffffff">ISR, syscall, decision</text>
   <text x="54" y="212" font-family="sans-serif" font-size="14" fill="#ffffff">both scheduler BBR writes</text>
-  <text x="54" y="232" font-family="sans-serif" font-size="14" fill="#ffffff">code ends at or before 0xFB00</text>
+  <text x="54" y="232" font-family="sans-serif" font-size="14" fill="#ffffff">code ends at or before 0xFB80</text>
   <rect x="256" y="122" width="220" height="136" rx="8" fill="#1f4e79"/>
   <text x="270" y="148" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">ASCI rings</text>
-  <text x="270" y="172" font-family="sans-serif" font-size="14" fill="#ffffff">RX0 0xFB00 · 256</text>
+  <text x="270" y="172" font-family="sans-serif" font-size="14" fill="#ffffff">RX0 0xFB80 · 128</text>
   <text x="270" y="192" font-family="sans-serif" font-size="14" fill="#ffffff">TX0 0xFC00 · 128</text>
   <text x="270" y="212" font-family="sans-serif" font-size="14" fill="#ffffff">RX1 0xFD00 · 256</text>
   <text x="270" y="232" font-family="sans-serif" font-size="14" fill="#ffffff">TX1 0xFE00 · 128</text>
@@ -69,7 +69,7 @@
   <text x="54" y="648" font-family="sans-serif" font-size="14" fill="#ffffff">0x0066 stays in the FCB</text>
   <rect x="256" y="558" width="220" height="116" rx="8" fill="#6c3483"/>
   <text x="270" y="584" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">TPA</text>
-  <text x="270" y="608" font-family="sans-serif" font-size="14" fill="#ffffff">0x0100 to 0xE900</text>
+  <text x="270" y="608" font-family="sans-serif" font-size="14" fill="#ffffff">0x0100 up to 0xE906</text>
   <text x="270" y="628" font-family="sans-serif" font-size="14" fill="#ffffff">CCP linked at 0xE000</text>
   <text x="270" y="648" font-family="sans-serif" font-size="14" fill="#ffffff">empty until cpm</text>
   <rect x="492" y="558" width="190" height="116" rx="8" fill="#fffaf3" stroke="#6c3483" stroke-width="2" stroke-dasharray="7 4"/>
@@ -97,7 +97,7 @@
   <text x="958" y="370" font-family="sans-serif" font-size="15" font-weight="700" fill="#1c2833">Console</text>
   <text x="974" y="394" font-family="sans-serif" font-size="14" fill="#1c2833">ASCI0 starts on the shell.</text>
   <text x="974" y="414" font-family="sans-serif" font-size="14" fill="#1c2833">ASCI1 starts unbound.</text>
-  <text x="974" y="434" font-family="sans-serif" font-size="14" fill="#1c2833">Ctrl-[ and Ctrl-] move a port.</text>
+  <text x="974" y="434" font-family="sans-serif" font-size="14" fill="#1c2833">Shell: Ctrl-[ / Ctrl-]. Client: Ctrl-\.</text>
   <text x="958" y="472" font-family="sans-serif" font-size="15" font-weight="700" fill="#1c2833">Disk</text>
   <text x="974" y="496" font-family="sans-serif" font-size="14" fill="#1c2833">ctx_pull copies disk_ctx</text>
   <text x="974" y="516" font-family="sans-serif" font-size="14" fill="#1c2833">into the shell bank.</text>

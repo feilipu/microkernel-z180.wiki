@@ -24,7 +24,8 @@ The prompt is `>`.
 
 - `cd` sets the working directory. `.` is the current directory. `..` is the parent. `cd ../..` climbs two levels. A path may start with `/`.
 - `pwd` prints the working directory.
-- `ls` lists a directory. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
+- `ls` lists a directory. `*` and `?` match a pattern. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
+- `disk` prints the card sector count and the byte count.
 - `rm name` deletes one file. A directory or a read-only file is refused. The entry is marked deleted and the chain is freed.
 - `cp src dst` copies one file. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
 - `mv src dst` renames or moves one file. The chain is not copied. An existing destination is refused.
@@ -32,6 +33,9 @@ The prompt is `>`.
 - `cpm n` starts bank `n`. A running bank takes this port, and the shell waits with no port.
 - `cpm path n` mounts that directory on bank `n` when the bank has no client. A live client prints `warm bank N`. Exit clears the warm lock, so the same command starts the bank again. `.` is the working directory. `..` is the parent.
 - `rmb n` clears the warm lock. A later `cpm` can mount a new directory on that bank.
+- `banks` prints each bank as cold, warm, stopped, or running. A warm, stopped, or running row names its directory.
+- `halt` prints `HALT` and stops the machine.
+- On the product shell, Ctrl-P and Ctrl-N replay the previous and the next command. The buffer is eight lines of 80 bytes. Ctrl-C abandons the line. Ctrl-U or Ctrl-X erases it. DEL cold-restarts the shell.
 - `mkcpm name` makes the drive tree `name/A` through `name/P`.
 - `format yes` writes one MBR FAT32 partition. `xget` receives one file by XMODEM-128 CRC. `flash` programs a file into the chip.
 
@@ -67,7 +71,7 @@ A copy of `MD5.COM` has MD5 `8b97024e6b538e78b90f9e544ae74bde`.
 A copy of 65536 bytes uses 65536 free bytes.
 That seated chip ran the yash file. The operating image now is the plan file. See [[Boot]].
 
-Ctrl-[ steps to the lower warm bank. Ctrl-] steps to the higher warm bank. The shell is in that ring. `exit` still returns to the shell.
+In this file, Ctrl-[ steps to the lower warm bank and Ctrl-] steps to the higher warm bank. Ctrl-\ detaches the port. The product shell keeps the single-key step. A product client receives those two bytes and steps with Ctrl-\ first. See [[Console]]. `exit` still returns to the shell.
 
 Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell and receive a file with `xget`. A later step resumes Zork at the same place. `XMODEM.COM` from `SYS.CPM` can receive in a second bank.
 

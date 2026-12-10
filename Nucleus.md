@@ -1,6 +1,6 @@
 # Nucleus
 
-This is the machine in `src/`. The product shell is `BBR` `0xF0`. CP/M clients are `BBR` `0x80` through `0xE0`. See [[Banks]]. Serve does not switch `BBR`. The product rings are in common RAM at `0xFB00`–`0xFE7F`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. A TRAP in a client reads ITC bit 7 and kills that client. A TRAP in the shell kills the shell. `JP 0` in the shell restarts the command loop. NMI at `0x0066` is not handled.
+This is the machine in `src/`. The product shell is `BBR` `0xF0`. CP/M clients are `BBR` `0x80` through `0xE0`. See [[Banks]]. Serve does not switch `BBR`. The product rings are in common RAM at `0xFB80`–`0xFE7F`. ASCI0 receive is 128 bytes. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. A TRAP in a client reads ITC bit 7 and kills that client. A TRAP in the shell kills the shell. `JP 0` in the shell restarts the command loop. NMI at `0x0066` is not handled.
 
 ## Address space
 
@@ -12,8 +12,8 @@ Ready lists, TCBs, and the disk and console queues sit at `0x0200` in the shell 
 
 | Logical range | Resident |
 | --- | --- |
-| `0xF000`–`0xFAFF` | ASCI driver, interrupt entry, serve, `task_resume`, `proof_main`, and `flash_enter`. `nu_decision` is in the shell bank. Common code ends at or before `0xFB00`. |
-| `0xFB00`–`0xFBFF` | ASCI0 receive. 256 bytes. |
+| `0xF000`–`0xFB7F` | ASCI driver, interrupt entry, serve, `task_resume`, `proof_main`, `flash_enter`, and `ccp_reload`. `nu_decision` is in the shell bank. Common code ends at or before `0xFB80`. In the seated map `common_code_end` is `0xFB6C`, so 20 bytes remain. |
+| `0xFB80`–`0xFBFF` | ASCI0 receive. 128 bytes. |
 | `0xFC00`–`0xFC7F` | ASCI0 transmit. 128 bytes. |
 | `0xFD00`–`0xFDFF` | ASCI1 receive. 256 bytes. |
 | `0xFE00`–`0xFE7F` | ASCI1 transmit. 128 bytes. |
@@ -110,9 +110,9 @@ A TCB is 18 bytes in the shell bank. The bank column is the bank that task runs 
 `CODE_ORIGIN` is `0x0400`.
 The bytes from `0x02FF` through `0x03FF` are the pad up to that origin.
 
-Each receive ring is 256 bytes and each transmit ring is 128 bytes.
+ASCI0 receive is 128 bytes. ASCI1 receive is 256 bytes. Each transmit ring is 128 bytes.
 The four buffers are the common ranges in the address table above.
-`common_code_end` is the symbol in `build/images/product/system.map`.
+`common_code_end` is the symbol in `build/images/product/system.map`. In the seated map it is `0xFB6C`.
 
 `z88dk-ticks` moves the DMA bytes.
 The host model counts the programmed length.
