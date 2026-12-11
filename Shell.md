@@ -73,7 +73,7 @@ That seated chip ran the yash file. The operating image now is the plan file. Se
 
 In this file, Ctrl-[ steps to the lower warm bank and Ctrl-] steps to the higher warm bank. Ctrl-\ detaches the port. The product shell keeps the single-key step. A product client receives those two bytes and steps with Ctrl-\ first. See [[Console]]. `exit` still returns to the shell.
 
-Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell and receive a file with `xget`. A later step resumes Zork at the same place. `XMODEM.COM` from `SYS.CPM` can receive in a second bank.
+Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell and receive a file with `xget`. A later step resumes Zork at the same place. `XMODEM.COM` from `SYS.CPM` can receive in a second bank. BDOS 3 and the BIOS reader are blocking prefix-free reads, so binary transfers pass every byte untouched with no sender cooperation.
 
 A program return keeps the logged user and drive.
 A shell entry and a bank step with no saved stack start on user 0, drive A.

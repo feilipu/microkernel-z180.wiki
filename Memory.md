@@ -18,7 +18,7 @@ Address 0 is `JP shell_trap` after `proof_main`. Kernel data is `bss_bank0` at `
 
 `code_lib` is the mini-FAT code. `bss_compiler` is the FAT workspace. The ends move. Read `__code_lib_head` and `__bss_compiler_tail` in `build/images/product/system.map`. The pack must end at or before `0xE100`.
 
-The CCP is `rodata_lib` at `0xE000` and ends at `0xE900`. A return from the program, BDOS function 0, and a warm boot copy `0xE000`–`0xE8FF` back from bank 0 before the CCP runs, so a program may overwrite the CCP freely. The BDOS stub is `code_bdos` at `0xE900`. It is `0x700` bytes and ends at `0xF000`. The standard entry is `_cpm_bdos_fbase` at `0xE906`. The 128-byte record buffer lives inside the stub; the 512-byte host sector buffer stays with the disk server. Function 27 is refused — no bitmap is ever written into the TPA.
+The CCP is `rodata_lib` at `0xE000` and ends at `0xE900`. A return from the program, BDOS function 0, and a warm boot copy `0xE000`–`0xE8FF` back from bank 0 before the CCP runs, so a program may overwrite the CCP freely. The BDOS stub is `code_bdos` at `0xE900`. It is `0x700` bytes and ends at `0xF000`. The standard entry is `_cpm_bdos_fbase` at `0xE906`. The 128-byte record buffer lives inside the stub; the 512-byte host sector buffer stays with the disk server. Function 27 returns the drive's own allocation vector — `ceil((blocks+1)/8)` bytes for that drive's block count — into the stub record buffer; function 31 ships that drive's parameter block. No bitmap is ever written into the TPA, and the program area is unchanged.
 
 ## Common RAM
 
