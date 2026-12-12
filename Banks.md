@@ -33,7 +33,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 Diagram file: [docs/diagrams/cpm-banks.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/cpm-banks.svg)
 
-The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` up to the BDOS entry at `0xE906`, which is 59398 bytes. Six serial bytes at `0xE900` sit in that area. The kernel keeps no stack and no storage there. The CCP is copied back from bank 0 on a return, on BDOS function 0, and on a warm boot. The copy is `0xE000` through `0xE8FF`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xDAE7`, programmed in place on 12 December 2026. The previous seated CRCs were `0xEA45` and `0xD190`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. `CALL 5` jumps there. The TPA of a client runs from `0x0100` up to the BDOS entry at `0xE906`, which is 59398 bytes. Six serial bytes at `0xE900` sit in that area. The kernel keeps no stack and no storage there. The CCP is copied back from bank 0 on a return, on BDOS function 0, and on a warm boot. The copy is `0xE000` through `0xE8FF`. The stub is padded so it ends at `0xF000`. The seated chip is CRC `0xA1DC`, programmed in place on 12 December 2026. The previous seated CRCs were `0xDAE7` and `0xEA45`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Pages
 
