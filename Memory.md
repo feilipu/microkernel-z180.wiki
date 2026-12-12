@@ -22,7 +22,7 @@ The CCP is `rodata_lib` at `0xE000` and ends at `0xE900`. A return from the prog
 
 ## Common RAM
 
-`code_common` starts at `0xF000`. It holds the ASCI driver, interrupt entry, `serve`, `task_resume`, `proof_main`, `flash_enter`, and `tick_count`. `common_code_end` must stay at or before `0xFB80`. In the seated map the label is `0xFB6C`, so 20 bytes remain before the rings.
+`code_common` starts at `0xF000`. It holds the ASCI driver, interrupt entry, `serve`, `task_resume`, `proof_main`, `flash_enter`, `ccp_reload`, `dma_rec`, and `tick_count`. `common_code_end` must stay at or before `0xFB80`. In the seated map the label is `0xFB76`, so 10 bytes remain before the rings.
 
 | Section | Origin | Bytes |
 | --- | --- | --- |
