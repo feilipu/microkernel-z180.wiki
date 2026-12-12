@@ -10,7 +10,7 @@ Diagram file: [docs/diagrams/file-lock.svg](https://github.com/feilipu/microkern
 
 Users 0 to 15 share one directory on each drive. A search entry carries that user number. A drive byte of `?` selects the current drive. A `?` in the extent returns every extent of the file. A number in the extent returns that extent only. The compiler drive has no `OPTIM.COM`, so a Hi-Tech run does not pass `-O`.
 
-Function 27 returns the allocation vector in HL. Function 31 returns the disk parameter block in HL. B returns the same high byte as H. Each letter uses one parameter block of 8 MB and 2 KB blocks. A clear bit is one free 2 KB block, and the vector holds 4096 bits. DMAP shows the same file count in each user column.
+Function 27 returns the allocation vector in HL. Function 31 returns the disk parameter block in HL. B returns the same high byte as H. Every letter uses the same 8 MB parameter block with 8 KB blocks (BSH 6, BLM 63, DSM 1023). A clear bit is one free 8 KB block; the vector is 128 bytes and lives in the client's `bdos_rec`. Each file is rounded up to whole blocks, so its last block is not shared. STAT, SD, and SURVEY report the same free figure. DMAP shows the same file count in each user column.
 
 In the yash file the BIOS jump table is at `0xEF00` and `WBOOT` is at `0xEF03`. A program can use `LD L,n` from that entry and stay in the page.
 
