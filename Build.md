@@ -1,12 +1,8 @@
 # Build
 
-Build on the Ubuntu container. The tree there is `/data/microkernel-z180`. On the Mac the same tree is `/Users/phillip/Container/ubuntu-data/microkernel-z180`. Enter it with `hc exec --on ubuntu`. Do not stop the container.
+The assembler is `z88dk-z80asm`. It must be on `PATH`. The CCP source is a CPM-IDE checkout. Set `CPM_IDE` to that checkout. The boot link takes `Z88DK` for the z88dk tree.
 
-The assembler is `z88dk-z80asm`. The CCP source is `/home/phillip/src/CPM-IDE`. Override that path with `CPM_IDE` when the checkout is elsewhere.
-
-From the repository root, `make -C src/kernel plan` writes `build/images/plan/socket.bin`. That file is the operating image. `make check` builds the nucleus proofs. `make -C src/monitor` writes `build/images/monitor/monitor.bin`. `make monitor-check` assembles the yash file and runs its host check. That check is `tests/shell/monitor/check.sh` and `tests/models/shell-monitor.lua`. It is not part of `make check`. The assembler command is `z88dk-z80asm -mz180`. A login shell is required so that name is on `PATH`.
-
-Programmer and serial stay on the Mac. The agent file names the model limits, the part, and the console rules.
+From the repository root, `make -C src/kernel plan` writes `build/images/plan/socket.bin`. That file is the operating image. `make check` builds the nucleus proofs. `make -C src/monitor` writes `build/images/monitor/monitor.bin`. `make monitor-check` assembles the standalone shell and runs its host check. That check is `tests/shell/monitor/check.sh` and `tests/models/shell-monitor.lua`. It is not part of `make check`. The assembler command is `z88dk-z80asm -mz180`.
 
 ## Pages
 

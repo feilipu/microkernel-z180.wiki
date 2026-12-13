@@ -1,6 +1,6 @@
 # Shell
 
-This page is the yash file `build/images/monitor/monitor.bin`. It is not the product. The product shell is `BBR` `0xF0` and `cpm` returns to the prompt. See [[Banks]].
+This page is the standalone file `build/images/monitor/monitor.bin`. It is not the product. The product shell is `BBR` `0xF0`. `cpm` prints `Bank N` and gives the shell's port to the client. The shell waits with no port. See [[Banks]].
 
 In this file, reset enters the command line. The image is linked at address 0 and runs with `BBR` at 0. It is the place a hung bank returns to. It is not a CP/M command processor.
 
@@ -35,7 +35,7 @@ The prompt is `>`.
 - `rmb n` clears the warm lock. A later `cpm` can mount a new directory on that bank.
 - `banks` prints each bank as cold, warm, stopped, or running. A warm, stopped, or running row names its directory.
 - `halt` prints `HALT` and stops the machine.
-- On the product shell, Ctrl-P and Ctrl-N replay the previous and the next command. The buffer is eight lines of 80 bytes. Ctrl-C abandons the line. Ctrl-U or Ctrl-X erases it. DEL cold-restarts the shell.
+- On the product shell, Ctrl-P and Ctrl-N replay the previous and the next command. The ring holds eight lines, and a line is 70 characters. Ctrl-C abandons the line. Ctrl-U or Ctrl-X erases it. DEL cold-restarts the shell.
 - `mkcpm name` makes the drive tree `name/A` through `name/P` in the volume root. The argument is one 8.3 name. A slash is refused.
 - `format yes` writes one MBR FAT32 partition. `xget` receives one file by XMODEM-128 CRC. `flash` programs a file into the chip.
 
@@ -55,7 +55,7 @@ A relative destination uses the directory saved before the source walk.
 A file of size zero keeps its first cluster.
 `ensure_vol` keeps `HL` across the first card mount, so the first `cd` keeps its path.
 
-The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the machine line and the copyright line first, then System, Disk, and Client. A blank line precedes Hardware.
+The shell prints `Bank N` before CP/M starts and gives its port to the client. The shell waits with no port. A warm bank keeps its drives. `help` prints the machine line and the copyright line first, then System, Disk, and Client. A blank line precedes Hardware.
 The LED line is `on - shell, off - bank, slow - disk read, fast - disk write`.
 
 The operating image is the plan file. See [[Boot]].

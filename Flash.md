@@ -2,7 +2,7 @@
 
 The product `flash` takes no filename. It checks the line, checks the shell owns ASCI0, asks for a retyped `yes`, then jumps to ROM `0x0003`. The burner reads the SST id, receives one XMODEM-128 CRC image into SRAM, and programs the plan payload from chip `0x1000`. It does not erase sector 0. The socket file is `build/images/plan/socket.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as that image.
 
-The chip in the SC131 was programmed in place on 13 December 2026 from that file. The image CRC is `0xD7A7`. The payload length is `0x1FF7E`. The sha256 is `0eb8dba53a92ceaef8e3e603814a0a5161088a106ceb01d283cb77370e7cc5a8`. `pack_plan` reported `proof_main` `0xF84E`, `shell_task` `0x59B6`, `shell_end` `0xB544`, client `0x4AA9`, common `0xFB76`, and `fat` `0xCEC5`. This burner does not print a programmed-byte count. It cold-boots. The byte count further down this page belongs to the yash file. The previous seated CRC was `0xC57B`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The chip in the SC131 was programmed in place on 13 December 2026 from that file. The image CRC is `0xD7A7`. The payload length is `0x1FF7E`. The sha256 is `0eb8dba53a92ceaef8e3e603814a0a5161088a106ceb01d283cb77370e7cc5a8`. `pack_plan` reported `proof_main` `0xF84E`, `shell_task` `0x59B6`, `shell_end` `0xB544`, client `0x4AA9`, common `0xFB76`, and `fat` `0xCEC5`. This burner does not print a programmed-byte count. It cold-boots. The previous seated CRC was `0xC57B`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Guards (product)
 
@@ -16,9 +16,9 @@ The chip in the SC131 was programmed in place on 13 December 2026 from that file
 
 A failure before the first erase prints a named line (`flash: no image`, `flash: transfer cancelled`, `flash: image crc`, `flash: image length`, `flash: image check failed`) and cold-boots the intact image. A failure after the first erase prints `flash: erase at 0xNNNNN` or `flash: program at 0xNNNNN`, then `resend or reset`, and waits at the burner for a resend — it never boots a partly erased image. A cold boot of an invalid image still writes `0xE5` to I/O port 1 and halts; press reset only for that case. Do not pulse DTR.
 
-## Standalone (yash file) guards
+## Standalone shell
 
-The yash `flash name [hhhhh]` stages at most 65536 bytes over bank 7 and refuses when bank 7 holds a client, when the file is empty, when the last sector would be left half-erased without an explicit second `yes`, and when the address is unaligned or out of range. A failed program prints the kept address (`flash: timeout at 0xNNNNN`, `flash: verify failed at 0xNNNNN`) and halts instead of resetting into a partly erased image.
+The operating image does not accept a filename. The separate standalone shell still implements `flash name [hhhhh]`. `hhhhh` is an optional offset of at most five hex digits, a multiple of 4096, and below `0x80000`. That command stages at most 65536 bytes in bank 7 (`BBR` `0x80` on that file) and refuses a running or locked bank 7, an empty file, a bad offset, and a file that would end past `0x80000`. A short last sector prints `flash: last sector is partial; tail becomes 0xFF`, and the same `yes` continues. A failure prints `flash: timeout ` or `flash: verify ` and the address, then halts.
 
 ## How to send
 
