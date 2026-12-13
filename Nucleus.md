@@ -12,9 +12,10 @@ Ready lists, TCBs, and the disk and console queues sit at `0x0200` in the shell 
 
 | Logical range | Resident |
 | --- | --- |
-| `0xF000`–`0xFB7F` | ASCI driver, interrupt entry, serve, `task_resume`, `proof_main`, `flash_enter`, and `ccp_reload`. `nu_decision` is in the shell bank. Common code ends at or before `0xFB80`. In the seated map `common_code_end` is `0xFB6C`, so 20 bytes remain. |
+| `0xF000`–`0xFB7F` | ASCI driver, interrupt entry, serve, `task_resume`, `proof_main`, `flash_enter`, and `ccp_reload`. `nu_decision` is in the shell bank. Common code ends at or before `0xFB80`. In the seated map `common_code_end` is `0xFB76`, so 10 bytes remain. |
 | `0xFB80`–`0xFBFF` | ASCI0 receive. 128 bytes. |
 | `0xFC00`–`0xFC7F` | ASCI0 transmit. 128 bytes. |
+| `0xFC80`–`0xFCFF` | `alv_gen`, `port_cache`, and the in-bank bodies. |
 | `0xFD00`–`0xFDFF` | ASCI1 receive. 256 bytes. |
 | `0xFE00`–`0xFE7F` | ASCI1 transmit. 128 bytes. |
 | `0xFF00`–`0xFF32` | BIOS jump table. WBOOT is `0xFF03`. |
@@ -112,7 +113,7 @@ The bytes from `0x02FF` through `0x03FF` are the pad up to that origin.
 
 ASCI0 receive is 128 bytes. ASCI1 receive is 256 bytes. Each transmit ring is 128 bytes.
 The four buffers are the common ranges in the address table above.
-`common_code_end` is the symbol in `build/images/product/system.map`. In the seated map it is `0xFB6C`.
+`common_code_end` is the symbol in `build/images/product/system.map`. In the seated map it is `0xFB76`.
 
 `z88dk-ticks` moves the DMA bytes.
 The host model counts the programmed length.

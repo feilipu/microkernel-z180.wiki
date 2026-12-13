@@ -55,23 +55,12 @@ A relative destination uses the directory saved before the source walk.
 A file of size zero keeps its first cluster.
 `ensure_vol` keeps `HL` across the first card mount, so the first `cd` keeps its path.
 
-The shell defects were local to `src/monitor/fatfile.asm`.
-CPM-IDE `remove_chain` saves the next link before `put_fat`.
-The z88dk mini-FAT copies do the same save.
-FatFs `f_write` calls `create_chain` only while bytes remain.
-No change is required in those repositories.
-The files are CPM-IDE `common/fatfs.asm`, CPM-IDE `common/fatfs_85.asm`, and z88dk `libsrc/classic/minifat/*/fatfs.asm`, plus `src/appmake/ff.c`.
-
 The shell prints `Bank N` before CP/M starts. A warm bank keeps its drives. `help` prints the machine line and the copyright line first, then System, Disk, and Client. A blank line precedes Hardware.
 The LED line is `on - shell, off - bank, slow - disk read, fast - disk write`.
 
-The image seated on 7 December 2026 programmed 28672 bytes.
-Sector 0 matched.
-A copy of `MD5.COM` has MD5 `8b97024e6b538e78b90f9e544ae74bde`.
-A copy of 65536 bytes uses 65536 free bytes.
-That seated chip ran the yash file. The operating image now is the plan file. See [[Boot]].
+The operating image is the plan file. See [[Boot]].
 
-In this file, Ctrl-[ steps to the lower warm bank and Ctrl-] steps to the higher warm bank. Ctrl-\ detaches the port. The product shell keeps the single-key step. A product client receives those two bytes and steps with Ctrl-\ first. See [[Console]]. `exit` still returns to the shell.
+In the standalone file, Ctrl-[ steps to the lower warm bank and Ctrl-] steps to the higher warm bank. Ctrl-\ detaches the port. The product shell keeps the single-key step. A product client receives those two bytes and steps with Ctrl-\ first. See [[Console]]. `exit` still returns to the shell.
 
 Start Zork from the CPM-IDE `ZORK.CPM` image in one bank. Return to the shell and receive a file with `xget`. A later step resumes Zork at the same place. `XMODEM.COM` from `SYS.CPM` receives with `/X0`: BIOS `CONIN` is raw, so `0x1C`, `0x1B`, and `0x1D` arrive as data. BDOS 3 and the BIOS reader are also blocking prefix-free reads, so a binary transfer needs no sender cooperation. A 29,440-byte file completed at 230 records with a matching MD5.
 

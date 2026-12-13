@@ -10,6 +10,10 @@ The BIOS `CONIN` entry is a raw read. It delivers every byte, including `0x1C`, 
 
 ASCI0 starts on the shell. ASCI1 starts unbound. Each task holds one port. The lamp is on for the shell and off for a client.
 
+![The port moves with Ctrl-[ and Ctrl-]](diagrams/console-switch.svg)
+
+Diagram file: [docs/diagrams/console-switch.svg](https://github.com/feilipu/microkernel-z180/blob/master/docs/diagrams/console-switch.svg)
+
 There is no `con` command. The shell does not write `BBR` from the command loop. See [[Banks]].
 
 ## Pages
