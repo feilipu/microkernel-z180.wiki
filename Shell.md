@@ -22,21 +22,21 @@ The yash image is the 64 KB file. Its own `flash` writes that file. The product 
 
 The prompt is `>`.
 
-- `cd` sets the working directory. `.` is the current directory. `..` is the parent. `cd ../..` climbs two levels. A path may start with `/`.
+- `cd [path]` sets the working directory. A path may start with `/`.
 - `pwd` prints the working directory.
-- `ls` lists a directory. `*` and `?` match a pattern. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
+- `ls [path]` lists that directory. A name uses `*` and `?` in the working directory. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
 - `disk` prints the card sector count and the byte count.
-- `rm name` deletes one file. A directory or a read-only file is refused. The entry is marked deleted and the chain is freed.
-- `cp src dst` copies one file. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
-- `mv src dst` renames or moves one file. The chain is not copied. An existing destination is refused.
+- `rm path` deletes one file. The argument is a file path. A directory or a read-only file is refused. The entry is marked deleted and the chain is freed.
+- `cp path path` copies one file. Both arguments are file paths. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing.
+- `mv path path` renames or moves one file. Both arguments are file paths. The chain is not copied. An existing destination is refused.
 - `cpm` mounts `A` through `P` of the working directory on the next free bank and enters CP/M.
 - `cpm n` starts bank `n`. A running bank takes this port, and the shell waits with no port.
-- `cpm path n` mounts that directory on bank `n` when the bank has no client. A live client prints `warm bank N`. Exit clears the warm lock, so the same command starts the bank again. `.` is the working directory. `..` is the parent.
+- `cpm path n` mounts that directory path on bank `n` when the bank has no client. A live client prints `warm bank N`. Exit clears the warm lock, so the same command starts the bank again.
 - `rmb n` clears the warm lock. A later `cpm` can mount a new directory on that bank.
 - `banks` prints each bank as cold, warm, stopped, or running. A warm, stopped, or running row names its directory.
 - `halt` prints `HALT` and stops the machine.
 - On the product shell, Ctrl-P and Ctrl-N replay the previous and the next command. The buffer is eight lines of 80 bytes. Ctrl-C abandons the line. Ctrl-U or Ctrl-X erases it. DEL cold-restarts the shell.
-- `mkcpm name` makes the drive tree `name/A` through `name/P`.
+- `mkcpm name` makes the drive tree `name/A` through `name/P` in the volume root. The argument is one 8.3 name. A slash is refused.
 - `format yes` writes one MBR FAT32 partition. `xget` receives one file by XMODEM-128 CRC. `flash` programs a file into the chip.
 
 `xget` uses CRC-16 only. A carriage return replaces the poll character before the byte count.

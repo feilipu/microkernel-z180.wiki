@@ -1,6 +1,6 @@
 # Drives
 
-`mkcpm name` makes the directories `name/A` through `name/P`. Files in `A` are drive `A:`. A cold mount with no `A` does not enter CP/M. The shell prints `A: not mounted`. The working directory stays as it was.
+`mkcpm name` makes the directories `name/A` through `name/P` in the volume root. The argument is one 8.3 name. A slash is refused. Files in `A` are drive `A:`. A cold mount with no `A` does not enter CP/M. The shell prints `A: not mounted`. The working directory stays as it was.
 
 `cpm n` on a bank that has never mounted starts the client and does not print `no drives`.
 

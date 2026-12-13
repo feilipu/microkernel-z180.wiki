@@ -2,7 +2,7 @@
 
 Flash occupies physical `0x00000`–`0x7FFFF`. SRAM occupies `0x80000`–`0xFFFFF`. `CBAR` is `0xF0`. `CBR` is `0xF0`. Common Area 1 is physical `0xFF000`–`0xFFFFF`. There is no Common Area 0.
 
-The product shell is physical `0xF0000`–`0xFEFFF`. CP/M clients are physical `0x80000`–`0xEEFFF`. The ASCI rings are common RAM at `0xFB80`–`0xFE7F`. ASCI0 receive is 128 bytes. Ready lists and TCBs are at logical `0x0200` in the shell bank. The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. The stub ends at `0xF000`. The TPA runs from `0x0100` up to that entry, 59398 bytes. Every byte below the BDOS entry belongs to the program, including space below the CCP. The kernel keeps no stack and no storage there. In the seated map `shell_end` is `0xB546` and `secbuf` is `0xAB0E`. Later links move both. Link addresses are symbols in `build/images/product/system.map`.
+The product shell is physical `0xF0000`–`0xFEFFF`. CP/M clients are physical `0x80000`–`0xEEFFF`. The ASCI rings are common RAM at `0xFB80`–`0xFE7F`. ASCI0 receive is 128 bytes. Ready lists and TCBs are at logical `0x0200` in the shell bank. The CCP is at `0xE000`. The BDOS base is `0xE900`. The standard entry is `0xE906`. The stub ends at `0xF000`. The TPA runs from `0x0100` up to that entry, 59398 bytes. Every byte below the BDOS entry belongs to the program, including space below the CCP. The kernel keeps no stack and no storage there. In the seated map `shell_end` is `0xB544` and `secbuf` is `0xAB0C`. Later links move both. Link addresses are symbols in `build/images/product/system.map`.
 
 ![Physical flash and SRAM, and the logical window](diagrams/physical-map.svg)
 
