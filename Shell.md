@@ -12,7 +12,7 @@ Diagram file: [docs/diagrams/shell-copy.svg](https://github.com/feilipu/microker
 
 | What | Where | Reset does |
 | --- | --- | --- |
-| Plan image | `build/images/plan/socket.bin`, 524288 bytes. | The operating image. `flash` writes the payload. |
+| Plan image | `build/images/plan/socket.bin`, 524288 bytes. `product.ihx` is the same bytes. | A programmer burns `product.ihx`. `flash` writes the payload. |
 | Shell file | `build/images/monitor/monitor.bin`, 65536 bytes. | `SC131 yash`, then `>`. Not the product. |
 | Socket pack | `build/images/monitor/sc131-yash.bin`, 524288 bytes. | Do not burn this pack as the product. |
 
