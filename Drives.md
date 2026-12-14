@@ -10,7 +10,7 @@ Diagram file: [docs/diagrams/drive-mount.svg](https://github.com/feilipu/microke
 
 The disk thread owns the card and the FAT. A shell file command submits one job to that thread. The shell does not keep a second directory snapshot. `cpm` replaces the client page. `rmb` clears the warm lock and the running client. The saved drive set stays, so a later `cpm n` starts that bank again. A later `cpm path n` mounts when that bank has no client. A live client prints `warm bank N`. Exit clears the warm lock.
 
-Open and read refuse when another bank already holds that name. They do not take a claim. Functions 21, 22, and 34 take a write claim, and a second writer is refused. A write can still start during a read that is already in progress. The claim stores the four-byte directory cluster and the 11-byte name. `rmb` records the bank so the disk thread drops that bank's claims.
+Open and read refuse when another bank already holds that name. They do not take a claim. Functions 21, 22, 34, and 40 take a write claim, and a second writer is refused. A write can still start during a read that is already in progress. Functions 28 and 30 are refused while another bank holds the name. The claim stores the four-byte directory cluster and the 11-byte name. `rmb` records the bank so the disk thread drops that bank's claims.
 
 The shell working directory is not the CP/M drive letter.
 

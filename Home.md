@@ -17,7 +17,7 @@ Each page links to the document and the source file for that fact.
 - [[Memory]] — common RAM and the shell bank.
 - [[Boot]] — planload into bank `0xF0`.
 - [[Flash]] — the plan payload.
-- [[Paths]] — `.` and `..` for `cd`, `ls`, and `cpm`.
+- [[Paths]] — `.` and `..` for `cd`, `ls`, `cpm`, `cp`, and `mv`.
 - [[Drives]] — letter directories and the write claim.
 - [[Faults]] — the disk calls.
 - [[Boards]] — the Workshop boards that share this map.

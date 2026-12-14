@@ -69,6 +69,7 @@ The count is +0, the round-robin index is +2, and the end marker is +4.
 The marker value is `0xFFFF`.
 A list item is 10 bytes: value, next, previous, owner, and list.
 A blocked task leaves its list, and a wake inserts it at the tail.
+`select_next` stores that list's next owner in `pxCurrentTCB` before the state byte is read. Resume and `fail_spin` take the TCB from that word. A chain search leaves `HL` on the link word.
 
 A TCB is 18 bytes in the shell bank. The bank column is the bank that task runs in. Boot binds ASCI0 to the shell and leaves ASCI1 unbound.
 

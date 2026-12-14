@@ -26,9 +26,9 @@ The prompt is `>`.
 - `pwd` prints the working directory.
 - `ls [path]` lists that directory. A name uses `*` and `?` in the working directory. The line shows the attribute marks, the size, and the name. A footer shows the file count, the directory count, and the free bytes.
 - `disk` prints the card sector count and the byte count.
-- `rm path` deletes a file, or every file a `*` or `?` pattern names. `path` is a path or a file. A directory or a read-only file is refused. A pattern skips directories. The entry is marked deleted and the chain is freed.
-- `cp src dst` copies a file, or every file a `*` or `?` pattern names. `src` and `dst` are paths or files. A destination that is `.`, `..`, or an existing directory keeps each source name. The chain is copied first. An existing file takes the new chain. The same name in the same directory does nothing. A pattern in `dst` is refused.
-- `mv src dst` renames or moves a file, or every file a `*` or `?` pattern names. `src` and `dst` are paths or files. A destination that is `.`, `..`, or an existing directory keeps each source name. The chain is not copied. An existing file is refused.
+- `rm path` deletes a file, or every file a `*` or `?` pattern names. `path` is a path or a file. A directory or a read-only file is refused. A pattern skips directories. The entry is marked deleted and the chain is freed. The pattern stops at the first refused entry. Earlier entries stay done, and the shell prints that name.
+- `cp src dst` copies a file, or every file a `*` or `?` pattern names. `src` and `dst` are paths or files. A destination that is `.`, `..`, or an existing directory keeps each raw 11-byte source name. The chain is copied first. An existing file that is not read-only takes the new chain. A read-only destination is refused. The same name in the same directory does nothing. A pattern in `dst` is refused. The pattern stops at the first refused entry. Earlier entries stay done, and the shell prints that name.
+- `mv src dst` renames or moves a file, or every file a `*` or `?` pattern names. `src` and `dst` are paths or files. A destination that is `.`, `..`, or an existing directory keeps each raw 11-byte source name. The chain is not copied. An existing file is refused. The pattern stops at the first refused entry. Earlier entries stay done, and the shell prints that name.
 - `cpm` mounts `A` through `P` of the working directory on the next free bank and enters CP/M.
 - `cpm n` starts bank `n`. A running bank takes this port, and the shell waits with no port.
 - `cpm path n` mounts that directory path on bank `n` when the bank has no client. A live client prints `warm bank N`. Exit clears the warm lock, so the same command starts the bank again.
@@ -45,9 +45,13 @@ The prompt is `>`.
 A `*` or `?` in the source names every matching file.
 `*` and `*.*` match every file.
 `.` and `..` are directories.
-A destination that is an existing directory keeps the source name.
+A destination that is an existing directory keeps the raw 11-byte source name.
 A pattern skips directories.
 A pattern that matches nothing prints `no file`.
+The pattern stops at the first refused entry. Earlier entries stay done.
+The shell prints that name, then `denied`, `exists`, `no file`, or `no disk`.
+A read-only destination is refused and the new chain is freed.
+A directory scan stops after 4096 entries.
 Success prints nothing.
 `free_chain` keeps the next link on the stack across `fat_put`.
 `cp` stops when 512 bytes remain, so the copy does not allocate a cluster past the file size.
