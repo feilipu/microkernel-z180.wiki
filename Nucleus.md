@@ -19,8 +19,8 @@ Ready lists, TCBs, and the disk and console queues sit at `0x0200` in the shell 
 | `0xFD00`–`0xFDFF` | ASCI1 receive. 256 bytes. |
 | `0xFE00`–`0xFE7F` | ASCI1 transmit. 128 bytes. |
 | `0xFF00`–`0xFF32` | BIOS jump table. WBOOT is `0xFF03`. |
-| `0xFF5D` | Kernel canary, `0x5A`. |
-| `0xFF5E`–`0xFFDE` | Kernel stack. 128 bytes, growing down from `0xFFDE`. |
+| `0xFF5F` | Kernel canary, `0x5A`. |
+| `0xFF60`–`0xFFDF` | Kernel stack. 128 bytes. Initial SP is `0xFFE0`. |
 | `0xFFE0`–`0xFFFF` | Interrupt table. `I` is `0xFF`. `IL` is `0xE0`. PRT0 is `+0xE4`. ASCI0 is `+0xEE`. ASCI1 is `+0xF0`. |
 
 ![Common memory, the shell bank, and a CP/M bank](diagrams/components.svg)
@@ -120,8 +120,9 @@ The four buffers are the common ranges in the address table above.
 The host model counts the programmed length.
 It does not copy those bytes.
 
-The kernel stack is 128 bytes from `0xFFDE`.
-The canary is `0x5A` at `0xFF5D`, and `NEST_LIMIT` is 5.
+The kernel stack is 128 bytes, `0xFF60` through `0xFFDF`. Initial SP is `0xFFE0`.
+A push writes the two bytes below SP, so that address is the first byte the stack leaves untouched.
+The canary is `0x5A` at `0xFF5F`, and `NEST_LIMIT` is 5.
 
 ## Pages
 

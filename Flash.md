@@ -2,7 +2,7 @@
 
 The product `flash` takes no filename. It checks the line, checks the shell owns ASCI0, asks for a retyped `yes`, then jumps to ROM `0x0003`. The burner reads the SST id, receives one XMODEM-128 CRC image into SRAM, and programs the plan payload from chip `0x1000`. It does not erase sector 0. A socket programmer burns `product.ihx`, the same 524288 bytes as Intel hex. The in-situ file is `build/images/plan/socket.bin`. Do not burn `build/images/monitor/sc131-yash.bin` as that image.
 
-The chip in the SC131 was programmed in place on 14 December 2026 from HEAD `fe14942`. The image CRC is `0x3C91`. The payload length is `0x1FF7E`. The sha256 is `811f1ca0c6c7989c05207f0228433a40f986abd0c95070b0923356d930a713db`. `pack_plan` reported `proof_main` `0xF84E`, `shell_task` `0x59B6`, `shell_end` `0xB81C`, client `0x4AA9`, common `0xFB76`, and `fat` `0xD198`. This burner does not print a programmed-byte count. It cold-boots. The previous seated CRC was `0x215B`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
+The chip in the SC131 was programmed in place on 20 December 2026 from HEAD `f712d9b`. The image CRC is `0xE367`. The payload length is `0x1FF7E`. The sha256 is `283b3010d6681439568f271bb5e56941c6fa54273c94437283802e4aaae3fb2d`. `pack_plan` reported `proof_main` `0xF84E`, `shell_task` `0x59B6`, `shell_end` `0xB81C`, client `0x4AA9`, common `0xFB76`, and `fat` `0xD198`. This burner does not print a programmed-byte count. It cold-boots. The previous seated CRC was `0x3C91`. On CRC `0xF700`, `SURVEY` printed `BDOS at E906`.
 
 ## Guards (product)
 

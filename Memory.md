@@ -32,7 +32,7 @@ The CCP is `rodata_lib` at `0xE000` and ends at `0xE900`. A return from the prog
 | `data_asci1_rx` | `0xFD00` | 256 |
 | `data_asci1_tx` | `0xFE00` | 128 |
 
-`code_bios` starts at `0xFF00`. `cpm_bios_wboot` is `0xFF03`. The canary is `0x5A` at `0xFF5D`. The kernel stack runs from `0xFF5E` to `0xFFDE`. `code_vectors` starts at `0xFFE0`. `I` is `0xFF`. `IL` is `0xE0`.
+`code_bios` starts at `0xFF00`. `cpm_bios_wboot` is `0xFF03`. The canary is `0x5A` at `0xFF5F`. The kernel stack runs from `0xFF60` to `0xFFDF`. Initial SP is `0xFFE0`. `code_vectors` starts at `0xFFE0`. `I` is `0xFF`. `IL` is `0xE0`.
 
 The shell is `BBR` `0xF0`. CP/M banks 1 to 7 are `BBR` `0x80` through `0xE0`. See [[Nucleus]].
 
